@@ -1,152 +1,338 @@
 # Lab 01 – Sentiment Analysis Using Traditional Machine Learning
 
+## Table of Contents
+
+1. [Laboratory Session](#1-laboratory-session)
+2. [Introduction](#2-introduction)
+3. [Objectives](#3-objectives)
+4. [Dataset Overview](#4-dataset-overview)
+5. [Methodology and Implementation](#5-methodology-and-implementation)
+   - 5.1 Dataset Loading and Exploration
+   - 5.2 Text Preprocessing
+   - 5.3 Text Exploration and Word Frequency Analysis
+   - 5.4 Dataset Splitting
+   - 5.5 Bag of Words Representation
+   - 5.6 Logistic Regression Model Training
+   - 5.7 Model Evaluation
+   - 5.8 Testing with New Sentences
+6. [Results and Performance Analysis](#6-results-and-performance-analysis)
+7. [Observations and Discussion](#7-observations-and-discussion)
+8. [Limitations and Possible Improvements](#8-limitations-and-possible-improvements)
+9. [Learning Outcomes](#9-learning-outcomes)
+10. [Technologies and Libraries](#10-technologies-and-libraries)
+11. [Repository Structure](#11-repository-structure)
+12. [How to Run the Project](#12-how-to-run-the-project)
+13. [Conclusion](#13-conclusion)
+
+---
+
 ## 1. Laboratory Session
 
-**Module:** PUSL3205 – Large Language Models and Generative AI  
-**Lab Title:** Sentiment Analysis Using Traditional Machine Learning  
-**Topic:** Text Preprocessing, Bag of Words and Machine Learning  
-**Programming Language:** Python
+- **Module:** PUSL3205 – Large Language Models and Generative AI
+- **Laboratory:** Lab 01
+- **Title:** Sentiment Analysis Using Traditional Machine Learning
+- **Topic:** Text Preprocessing, Bag of Words and Machine Learning
+- **Programming Language:** Python
 
-## 2. Objective
+## 2. Introduction
 
-The objective of this practical session was to practise basic Natural Language Processing (NLP) tasks by preprocessing text data, exploring sentiment-labelled reviews, converting text into numerical representations using Bag of Words, and training a traditional machine learning model for sentiment classification.
+Sentiment analysis is a Natural Language Processing (NLP) technique used to identify the emotional polarity expressed in textual data. It is commonly applied to customer reviews, product feedback and online opinions to understand whether a statement expresses a positive or negative sentiment.
 
-## 3. Dataset
+This practical explores the implementation of a traditional machine learning approach to sentiment classification. It involves preprocessing text data, exploring sentiment-labelled reviews, transforming textual information into numerical features using the Bag of Words technique, and training a Logistic Regression classifier.
 
-The practical used the UCI Sentiment Labelled Sentences dataset.
+## 3. Objectives
 
-**Dataset source:** https://archive.ics.uci.edu/dataset/331/sentiment%2Blabelled%2Bsentences
+The main objectives of this practical were to:
 
-The dataset contains reviews from three sources:
+- Understand basic Natural Language Processing concepts.
+- Load and explore a sentiment-labelled text dataset.
+- Apply text preprocessing techniques to improve text consistency.
+- Explore positive and negative reviews and identify frequently occurring words.
+- Convert textual data into numerical representations using Bag of Words.
+- Train a traditional machine learning classification model.
+- Evaluate model performance using standard classification metrics.
+- Apply the trained model to classify new review sentences.
+
+## 4. Dataset Overview
+
+The practical uses the **UCI Sentiment Labelled Sentences Dataset**.
+
+**Dataset source:** [UCI Machine Learning Repository – Sentiment Labelled Sentences](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences)
+
+The dataset contains customer reviews collected from three sources:
 
 - Amazon
 - IMDb
 - Yelp
 
-**Dataset summary:**
-- Total records: 3,000
-- Positive reviews: 1,500
-- Negative reviews: 1,500
+Each review is assigned a sentiment label:
 
-## 4. Tasks and Implementation
+- `0` – Negative
+- `1` – Positive
 
-### Task 1 – Download and Load the Dataset
+### Dataset Summary
 
-Downloaded and extracted the UCI Sentiment Labelled Sentences dataset. Loaded the three text files using Pandas and combined them into a single DataFrame.
+| Characteristic | Value |
+|---|---:|
+| Total records | 3,000 |
+| Amazon reviews | 1,000 |
+| IMDb reviews | 1,000 |
+| Yelp reviews | 1,000 |
+| Positive reviews | 1,500 |
+| Negative reviews | 1,500 |
+| Total columns | 2 |
 
-### Task 2 – Text Preprocessing
+The dataset contains an equal number of positive and negative reviews, resulting in a balanced class distribution.
 
-Performed basic text preprocessing:
+## 5. Methodology and Implementation
 
-- Converted text into lowercase.
-- Removed unnecessary characters and punctuation.
-- Removed extra whitespace.
-- Created a new `clean_text` column.
-- Compared original and preprocessed text.
+### 5.1 Dataset Loading and Exploration
 
-### Task 3 – Explore the Text Data
+The three dataset files were loaded using Pandas and combined into a single DataFrame.
 
-Explored positive and negative reviews and identified frequently occurring words.
+Initial exploration was performed to examine:
 
-Observations included:
-- Positive reviews frequently contained words such as `great` and `good`.
-- Negative reviews included words such as `not`.
-- Common English words appeared frequently in both sentiment categories.
-- Some tokens, such as `t` and `s`, appeared due to punctuation removal from contractions.
+- Dataset dimensions and column information.
+- The number of records from each source.
+- The distribution of positive and negative sentiment labels.
+- Sample records from the combined dataset.
 
-### Task 4 – Split the Dataset
+**Observation:**
 
-Split the dataset into training and testing sets using an 80:20 ratio.
+All three sources contained 1,000 reviews each, resulting in 3,000 records. The dataset contained 1,500 positive and 1,500 negative reviews, confirming an equal class distribution.
 
-- Training records: 2,400
-- Testing records: 600
+### 5.2 Text Preprocessing
+
+A preprocessing function was implemented to standardise the review text before feature extraction.
+
+The following operations were performed:
+
+1. Converted text into lowercase.
+2. Removed punctuation and unnecessary characters.
+3. Eliminated extra whitespace.
+4. Created a separate `clean_text` column.
+5. Preserved the original review text for comparison.
+
+**Observation:**
+
+The preprocessing process standardised the review text and reduced unnecessary characters. However, punctuation removal caused some contractions to produce incomplete tokens, such as `t` and `s`. This highlights a limitation of the current preprocessing approach.
+
+### 5.3 Text Exploration and Word Frequency Analysis
+
+Positive and negative review examples were examined to identify differences in the language used by customers.
+
+Word frequency analysis was performed using Python's `Counter` class. An additional analysis excluded common English stop words using Scikit-learn's `ENGLISH_STOP_WORDS`.
+
+**Observation:**
+
+Words such as `good`, `great`, `best` and `love` appeared frequently and were associated with positive expressions, while `bad` appeared in negative feedback. Product-related words such as `phone`, `movie` and `food` reflected the different review domains.
+
+Removing common stop words helped reveal more meaningful vocabulary. However, word frequency alone cannot determine sentiment because the meaning of a word depends on its context.
+
+### 5.4 Dataset Splitting
+
+The dataset was divided into training and testing subsets using an 80:20 ratio.
+
+| Dataset | Records |
+|---|---:|
+| Training set | 2,400 |
+| Testing set | 600 |
+| Total | 3,000 |
+
+**Configuration:**
+
+- Training ratio: 80%
+- Testing ratio: 20%
 - Random state: 42
-- Stratified splitting was used to maintain class proportions.
+- Stratification: Enabled
 
-### Task 5 – Create Bag of Words Representation
+Stratified splitting was used to maintain the original class proportions in both subsets.
 
-Used Scikit-learn's `CountVectorizer` to convert preprocessed text into numerical feature representations.
+**Observation:**
+
+The split provided separate datasets for model training and evaluation while maintaining the distribution of positive and negative sentiment labels.
+
+### 5.5 Bag of Words Representation
+
+The `CountVectorizer` class from Scikit-learn was used to transform preprocessed reviews into numerical feature vectors.
+
+The Bag of Words technique represents each review based on the occurrence of words in the vocabulary.
 
 **Results:**
-- Training matrix: (2400, 4560)
-- Testing matrix: (600, 4560)
-- Vocabulary size: 4,560 features
 
-### Task 6 – Train a Machine Learning Model
+| Feature | Shape / Value |
+|---|---:|
+| Training feature matrix | (2400, 4560) |
+| Testing feature matrix | (600, 4560) |
+| Vocabulary size | 4,560 |
 
-Implemented Logistic Regression using Scikit-learn.
+**Observation:**
 
-The model was trained using the Bag of Words training features and corresponding sentiment labels.
+The textual reviews were successfully converted into numerical representations suitable for machine learning. However, Bag of Words considers word occurrence and does not capture word order or contextual meaning.
 
-The trained model was saved as `logistic_regression_model.pkl` using Joblib.
+### 5.6 Logistic Regression Model Training
 
-### Task 7 – Evaluate Model Performance
+A Logistic Regression classifier from Scikit-learn was trained using the Bag of Words training features and their corresponding sentiment labels.
 
-Evaluated the model using the testing dataset.
+The trained model was saved using Joblib for later use.
+
+**Saved model:** `logistic_regression_model.pkl`
+
+### 5.7 Model Evaluation
+
+The trained model was evaluated using the testing dataset.
+
+The following classification metrics were calculated:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+
+A classification report and confusion matrix were also used to examine prediction performance.
+
+### 5.8 Testing with New Sentences
+
+The trained model was tested using five new review sentences that were not included in the original training and testing datasets.
+
+The model generated sentiment predictions for each sentence.
+
+**Results:**
+
+- Positive predictions: 3
+- Negative predictions: 2
+- All five predictions matched their expected sentiment labels.
+
+**Observation:**
+
+The predictions demonstrated that the trained model could classify the selected new sentences. However, five test examples are insufficient to establish the model's generalisation performance across a wider range of unseen reviews.
+
+## 6. Results and Performance Analysis
+
+The Logistic Regression model achieved the following performance on the testing dataset:
 
 | Evaluation Metric | Result |
 |---|---:|
 | Accuracy | 82.33% |
 | Precision | 80.89% |
 | Recall | 84.67% |
-| F1-Score | 82.74% |
+| F1-score | 82.74% |
 
-### Task 8 – Test with New Sentences
+### Performance Interpretation
 
-Tested the trained model using five new review sentences that were not part of the original dataset.
+- **Accuracy (82.33%):** The model correctly classified approximately 82.33% of the testing reviews.
+- **Precision (80.89%):** Approximately 80.89% of the reviews predicted as positive were actually positive.
+- **Recall (84.67%):** The model identified approximately 84.67% of the actual positive reviews.
+- **F1-score (82.74%):** The F1-score represents the balance between precision and recall.
 
-**Results:**
-- Positive predictions: 3
-- Negative predictions: 2
-- All five predictions matched the expected sentiment of the test sentences.
+The recall value was higher than precision, indicating that the model identified a relatively high proportion of actual positive reviews, although some predicted positive reviews were incorrect.
 
-## 5. Results and Evidence
+Overall, the results demonstrate that Logistic Regression with Bag of Words can provide a useful baseline for sentiment classification.
 
-The practical successfully demonstrated the use of traditional machine learning techniques for sentiment classification.
+## 7. Observations and Discussion
 
-Evidence includes:
-- Dataset loading and exploration outputs.
-- Text preprocessing results.
-- Word frequency analysis.
-- Training and testing dataset split.
-- Bag of Words feature representation.
-- Logistic Regression training output.
-- Model evaluation metrics.
-- Predictions for new review sentences.
+The following findings were identified throughout the practical:
 
-Screenshots are maintained in the `screenshots/` directory, and the implementation is available in the Jupyter Notebook.
+- The dataset contained balanced positive and negative sentiment classes.
+- Text preprocessing improved consistency by converting reviews into lowercase and removing unnecessary characters.
+- Word frequency analysis helped identify commonly occurring vocabulary and potential sentiment-related patterns.
+- Stop-word removal made the frequency analysis more informative.
+- Bag of Words provided a numerical representation of textual reviews.
+- Logistic Regression achieved an accuracy of 82.33% on the testing dataset.
+- The model achieved a recall of 84.67%, which was higher than its precision of 80.89%.
+- Testing with five new sentences demonstrated successful predictions for those selected examples.
+- The model's performance is influenced by the limitations of frequency-based text representation.
 
-## 6. Observations
+## 8. Limitations and Possible Improvements
 
-- Text preprocessing helped standardize the review data before model training.
-- Bag of Words converted textual reviews into numerical features suitable for machine learning.
-- The Logistic Regression model achieved 82.33% accuracy.
-- Recall (84.67%) was higher than precision (80.89%), indicating that the model identified a relatively high proportion of actual positive reviews.
-- Testing with new sentences demonstrated the model's ability to classify previously unseen text.
-- Bag of Words represents word frequency but does not capture the meaning or context of words.
+Although the practical successfully demonstrated traditional machine learning-based sentiment classification, several limitations were identified.
 
-## 7. Learning Outcomes
+| Limitation | Possible Improvement |
+|---|---|
+| Bag of Words does not capture contextual meaning or word order. | Explore TF-IDF and more advanced text representations. |
+| Punctuation removal can produce incomplete tokens from contractions. | Improve tokenisation and contraction handling. |
+| Common words can dominate frequency analysis. | Apply more comprehensive text normalisation and stop-word handling. |
+| Evaluation was performed using one train-test split. | Perform cross-validation for more reliable evaluation. |
+| Only five new sentences were used for additional testing. | Evaluate the model using a larger independent test collection. |
 
-Through this practical session, I gained experience in:
+These improvements could help investigate whether alternative preprocessing and feature extraction methods provide better classification performance.
 
-- Understanding basic NLP preprocessing techniques.
-- Loading and exploring a labelled text dataset using Pandas.
-- Identifying frequently occurring words in text data.
-- Splitting datasets into training and testing sets.
-- Converting text into numerical features using CountVectorizer.
+## 9. Learning Outcomes
+
+Through this practical session, I gained practical experience in:
+
+- Understanding fundamental NLP concepts.
+- Loading and exploring labelled text datasets using Pandas.
+- Applying basic text preprocessing techniques.
+- Comparing positive and negative customer reviews.
+- Performing word frequency and stop-word analysis.
+- Splitting datasets into training and testing subsets.
+- Transforming text into numerical features using CountVectorizer.
 - Training a Logistic Regression classification model.
-- Evaluating classification performance using Accuracy, Precision, Recall and F1-score.
-- Saving and using a trained machine learning model.
+- Evaluating a classifier using standard performance metrics.
+- Saving and reusing a trained machine learning model.
 - Applying sentiment classification to new text inputs.
 
-## 8. Technologies and Libraries
+## 10. Technologies and Libraries
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Seaborn
-- NLTK
-- Joblib
+The practical was implemented using the following technologies and libraries:
 
+| Technology / Library | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas | Dataset loading and manipulation |
+| NumPy | Numerical operations |
+| Scikit-learn | Text vectorisation, model training and evaluation |
+| Matplotlib | Data visualisation |
+| Seaborn | Statistical visualisation |
+| Joblib | Saving the trained model |
+
+## 11. Repository Structure
+
+```text
+Lab-01-Sentiment-Analysis/
+│
+├── README.md
+│
+├── notebooks/
+│   └── sentiment_analysis.ipynb
+│
+├── Screenshots/
+│   ├── Screenshot_01_Dataset_Loading.png
+│   ├── Screenshot_02_Dataset_Information.png
+│   └── ...
+│
+└── models/
+    └── logistic_regression_model.pkl
+```
+
+*Note: The structure above is the recommended organisation. Adjust filenames and folders to match the actual repository.*
+
+## 12. How to Run the Project
+
+### Prerequisites
+
+- Python 3.x
+- Jupyter Notebook or Visual Studio Code
+
+### Install Dependencies
+
+```bash
+pip install pandas numpy scikit-learn matplotlib seaborn joblib
+```
+
+### Run the Notebook
+
+1. Clone or download the repository.
+2. Open the project in Jupyter Notebook or Visual Studio Code.
+3. Ensure the dataset files are available in the expected dataset directory.
+4. Open `sentiment_analysis.ipynb`.
+5. Execute the notebook cells sequentially from beginning to end.
+
+## 13. Conclusion
+
+This practical successfully demonstrated the application of traditional machine learning techniques for sentiment classification. The process included dataset exploration, text preprocessing, word frequency analysis, Bag of Words feature extraction and Logistic Regression model training.
+
+The trained model achieved 82.33% accuracy, with an F1-score of 82.74% on the testing dataset. The practical also highlighted the importance of preprocessing, feature representation and performance evaluation in NLP applications.
+
+Overall, this laboratory session provided a foundation for understanding how textual data can be transformed into numerical features and used to develop machine learning models for sentiment analysis.
