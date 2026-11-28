@@ -1,0 +1,20 @@
+﻿TEST ID: T02
+
+QUESTION:
+What are the assessment weightings for the PUSL3205 practical portfolio?
+
+BASIC RAG ANSWER:
+According to the provided document, the assessment weightings for the PUSL3205 practical portfolio are not explicitly stated. However, it is mentioned that the Individual Assignment contributes 50% of the overall module mark for PUSL3205 Large Language Models and Generative AI.
+
+The practical assignment, denoted as P1, contributes 20% of the overall module mark.
+
+RETRIEVED SOURCES:
+1. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 12
+2. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 9
+3. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 2
+
+EVALUATION:
+PARTIALLY_CORRECT
+
+OBSERVATION:
+The answer identified the P1 practical weighting but did not explain the separate portfolio marking rubric. It also introduced the Individual Assignment weighting without resolving the distinction between overall module assessment and portfolio criteria.

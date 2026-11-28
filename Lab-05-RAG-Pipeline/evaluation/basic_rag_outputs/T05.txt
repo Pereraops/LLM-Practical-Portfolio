@@ -1,0 +1,22 @@
+﻿TEST ID: T05
+QUESTION: What technologies and tools are recommended for implementing the practical activities in PUSL3205?
+
+ANSWER:
+Based on the provided evidence, the recommended technologies and tools for implementing the practical activities in PUSL3205 are:
+
+* GitHub (or another lecturer-approved platform) for maintaining an individual digital portfolio.
+* Code and notebooks for documenting implementation details and code.
+* Screenshots and outputs for documenting results.
+* Observations and reflection for demonstrating understanding of the learning gained from each activity.
+
+No specific tools or technologies are mentioned for prompt engineering, LLM model exploration, fine-tuning, Retrieval-Augmented Generation (RAG), and Agents. However, it is implied that the student should use relevant tools and technologies for each activity.
+
+There is no specific information on the recommended tools or technologies for the Ethical Reasoning component.
+
+SOURCES:
+1. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 12
+2. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 9
+3. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 8
+
+EVALUATION: CORRECT
+OBSERVATION: The baseline RAG system accurately identified the portfolio tools and documentation materials explicitly mentioned in the assessment brief. It correctly stated that the brief does not prescribe specific implementation technologies.

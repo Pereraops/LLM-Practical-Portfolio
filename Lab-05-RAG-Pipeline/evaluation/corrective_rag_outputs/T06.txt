@@ -1,0 +1,67 @@
+
+QUESTION: How should students submit the PUSL3205 practical portfolio, and what must they ensure before submission?
+
+RETRIEVED CONTEXT:
+ PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+Practical Assignment Brief 
+This practical assessment requires you to develop and maintain an individual digital portfolio 
+documenting the practical activities completed throughout the laboratory sessions. The 
+portfolio will demonstrate your ability to apply the concepts, techniques, and tools introduced 
+during the module through hands-on implementation and experimentation. 
+ 
+You are required to maintain your portfolio using GitHub (or another lecturer-approved 
+platform). Each laboratory activity must be documented separately, including relevant 
+implementation details, code, notebooks, screenshots, outputs, and observations, where 
+applicable. 
+ 
+The practical activities covered during the module, including prompt engineering, LLM model 
+exploration, fine-tuning, Retrieval-Augmented Generation (RAG), and Agents, will form the
+
+PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+Deliverables and Submissions 
+ 
+Format and Platform 
+ΓÇó 
+Maintain an individual GitHub repository for the practical assessment. 
+ΓÇó 
+Use Markdown files (README.md) to document each laboratory activity. 
+ΓÇó 
+Include relevant code files, Jupyter notebooks, screenshots, outputs, and experimental 
+results, where applicable. 
+ΓÇó 
+Organize the repository using meaningful folder names and file names. 
+ΓÇó 
+Ensure that all documentation is clear, readable, and properly organized. 
+ 
+Submission Requirements 
+ΓÇó 
+Submit the GitHub repository URL through DLE. 
+ΓÇó 
+Ensure that the repository contains all completed laboratory activities. 
+ΓÇó 
+The repository must be accessible to the lecturer for assessment. If using a private 
+repository, provide the lecturer with the necessary access permissions. 
+ΓÇó 
+Update the repository progressively throughout the laboratory sessions rather than 
+uploading all activities at the end. 
+ΓÇó
+
+PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+ 
+Overview 
+ 
+This document contains all the necessary information pertaining to the assessment of 
+PUSL3205 Large Language Models and Generative AI. The module is assessed via 100% 
+coursework, across one C1 element: Individual Assignment. This assignment contributes 50% 
+of the overall module mark for PUSL3205 Large Language Models and Generative AI.  
+ 
+ 
+The sections that follow will detail the assessment tasks that are to be undertaken. Table 1 
+presents the submission and expected feedback dates. All as
+Evidence checker raw response: 'SUFFICIENT'
+
+ANSWER:
+ {'answer': 'According to the provided evidence, students must submit the PUSL3205 practical portfolio through a GitHub repository. \n\nTo ensure submission, students must:\n\n1. Maintain an individual GitHub repository for the practical assessment.\n2. Use Markdown files (README.md) to document each laboratory activity.\n3. Include relevant code files, Jupyter notebooks, screenshots, outputs, and experimental results, where applicable.\n4. Organize the repository using meaningful folder names and file names.\n5. Ensure that all documentation is clear, readable, and properly organized.\n6. Submit the GitHub repository URL through DLE.\n7. Ensure that the repository contains all completed laboratory activities.\n8. The repository must be accessible to the lecturer for assessment. If using a private repository, provide the lecturer with the necessary access permissions.\n9. Update the repository progressively throughout the laboratory sessions rather than uploading all activities at the end.\n\nThe submission deadline for the practical assignment is 3/12/2026, 16:00 SL time (10:30 UK Winter / 11:30 UK Summer), and feedback will be provided within 20 days of submission.\n\nThere is no conflict in the provided evidence, as all requirements for submission are clearly stated.', 'sources': [{'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 9}, {'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 11}, {'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 2}]}

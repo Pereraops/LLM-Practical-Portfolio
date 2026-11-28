@@ -1,0 +1,177 @@
+
+QUESTION: What are the assessment weightings for the PUSL3205 practical portfolio?
+
+RETRIEVED CONTEXT:
+ PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+Practical Assignment Brief 
+This practical assessment requires you to develop and maintain an individual digital portfolio 
+documenting the practical activities completed throughout the laboratory sessions. The 
+portfolio will demonstrate your ability to apply the concepts, techniques, and tools introduced 
+during the module through hands-on implementation and experimentation. 
+ 
+You are required to maintain your portfolio using GitHub (or another lecturer-approved 
+platform). Each laboratory activity must be documented separately, including relevant 
+implementation details, code, notebooks, screenshots, outputs, and observations, where 
+applicable. 
+ 
+The practical activities covered during the module, including prompt engineering, LLM model 
+exploration, fine-tuning, Retrieval-Augmented Generation (RAG), and Agents, will form the
+
+PUSL3205  
+Large Language Models and 
+Generative AI 
+ 
+20 CREDIT MODULE 
+ 
+ASSESSMENT: 50% Examination (E1) 
+        30% Coursework (C1) 
+        20% Practical (P1)  
+C1 : Individual Assignment 
+P1 : Individual Assignment  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+MODULE LEADER: Ms. Thilini Bakmeedeniya 
+ 
+ 
+MODULE AIMS 
+ΓÇó 
+Provide theoretical and practical knowledge of LLMs and Generative AI.  
+ΓÇó 
+Develop skills in transformer-based model implementation and fine-tuning.  
+ΓÇó 
+Enhance industry readiness through applied AI projects.  
+ΓÇó 
+Promote ethical and responsible AI practices.  
+ΓÇó 
+Prepare students for advanced study and professional roles in AI and Data Science 
+ 
+ASSESSED LEARNING OUTCOMES (ALO): 
+ 
+ 
+ 
+ 
+ 
+ 
+ΓÇó Explain the evolution and key concepts of LLMs and Generative AI  
+ΓÇó Implement transformer-based architectures  
+ΓÇó Fine-tune and evaluate LLMs using datasets  
+ΓÇó Evaluate ethical and societal impacts of LLMs  
+ΓÇó Design and implement an end-to-end AI system
+
+PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+ 
+Overview 
+ 
+This document contains all the necessary information pertaining to the assessment of 
+PUSL3205 Large Language Models and Generative AI. The module is assessed via 100% 
+coursework, across one C1 element: Individual Assignment. This assignment contributes 50% 
+of the overall module mark for PUSL3205 Large Language Models and Generative AI.  
+ 
+ 
+The sections that follow will detail the assessment tasks that are to be undertaken. Table 1 
+presents the submission and expected feedback dates. All assessments are to be submitted 
+
+Evidence checker raw response: 'INSUFFICIENT'
+
+QUESTION: What are the assessment weightings for the PUSL3205 practical portfolio?
+
+RETRIEVED CONTEXT:
+ PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+ 
+Overview 
+ 
+This document contains all the necessary information pertaining to the assessment of 
+PUSL3205 Large Language Models and Generative AI. The module is assessed via 100% 
+coursework, across one C1 element: Individual Assignment. This assignment contributes 50% 
+of the overall module mark for PUSL3205 Large Language Models and Generative AI.  
+ 
+ 
+The sections that follow will detail the assessment tasks that are to be undertaken. Table 1 
+presents the submission and expected feedback dates. All assessments are to be submitted 
+electronically via the respective DLE module pages before the stated deadlines. 
+ 
+ 
+Submission Deadline 
+Feedback 
+C1 : Coursework 
+(30%) 
+3/12/2026 
+Within 20 days of Submission 
+P1: Practical 
+(20%) 
+3/12/2026 
+Within 20 days of Submission 
+Table 1: Assessment Deadlines 
+ 
+All assessments have a deadline of 16:00 SL time (10:30 UK Winter / 11:30 UK Summer).
+
+PUSL3205  
+Large Language Models and 
+Generative AI 
+ 
+20 CREDIT MODULE 
+ 
+ASSESSMENT: 50% Examination (E1) 
+        30% Coursework (C1) 
+        20% Practical (P1)  
+C1 : Individual Assignment 
+P1 : Individual Assignment  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+MODULE LEADER: Ms. Thilini Bakmeedeniya 
+ 
+ 
+MODULE AIMS 
+ΓÇó 
+Provide theoretical and practical knowledge of LLMs and Generative AI.  
+ΓÇó 
+Develop skills in transformer-based model implementation and fine-tuning.  
+ΓÇó 
+Enhance industry readiness through applied AI projects.  
+ΓÇó 
+Promote ethical and responsible AI practices.  
+ΓÇó 
+Prepare students for advanced study and professional roles in AI and Data Science 
+ 
+ASSESSED LEARNING OUTCOMES (ALO): 
+ 
+ 
+ 
+ 
+ 
+ 
+ΓÇó Explain the evolution and key concepts of LLMs and Generative AI  
+ΓÇó Implement transformer-based architectures  
+ΓÇó Fine-tune and evaluate LLMs using datasets  
+ΓÇó Evaluate ethical and societal impacts of LLMs  
+ΓÇó Design and implement an end-to-end AI system
+
+PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+Practical Assignment Brief 
+This practical assessment requires you to develop and maintain an individual digital portfolio 
+documenting the practical activities completed throughout the laboratory sessions. The 
+portfolio will demonstrate your ability to apply the concepts, techniques, and tools introduced 
+during the module through hands-on implementation and experimentation. 
+ 
+You are required to maintain your portfolio using GitHub (or another lecturer-approved 
+platform).
+Evidence checker raw response: 'SUFFICIENT'
+
+ANSWER:
+ {'answer': 'According to the provided evidence, the assessment weighting for the PUSL3205 practical portfolio is not explicitly stated. However, it is mentioned that the practical assignment contributes 20% of the overall module mark for PUSL3205 Large Language Models and Generative AI.\n\nThe document [Source 3] provides more information about the practical assignment, stating that it requires the development and maintenance of an individual digital portfolio documenting practical activities completed throughout laboratory sessions. The portfolio is expected to demonstrate the ability to apply concepts, techniques, and tools introduced during the module through hands-on implementation and experimentation.\n\nIt is worth noting that the document [Source 2] lists the assessment weightings as follows:\n\n* Examination (E1): 30%\n* Coursework (C1): 30%\n* Practical (P1): 20%\n\nHowever, the practical assignment is not explicitly stated as a separate component with a 20% weighting. The conflict between the two sources is unclear, and further clarification would be needed to determine the exact weighting of the practical portfolio.', 'sources': [{'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 2}, {'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 1}, {'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 9}]}

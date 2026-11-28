@@ -1,0 +1,73 @@
+
+QUESTION: What sections must be included in the documentation of each laboratory activity?
+
+RETRIEVED CONTEXT:
+ For each laboratory activity, include the following: 
+ΓÇó 
+Laboratory Session: Laboratory number and title. 
+ΓÇó 
+Objective: Briefly describe the purpose of the practical activity. 
+ΓÇó 
+Tasks and Implementation: Document the tasks performed, including relevant code, 
+commands, configurations, or procedures. 
+ΓÇó 
+Results and Evidence: Include screenshots, model outputs, experimental results, or 
+other supporting evidence. 
+ΓÇó 
+Observations: Briefly discuss the results obtained, challenges encountered, and 
+important observations. 
+ΓÇó 
+Learning Outcomes: Summarize the practical knowledge and skills gained from the 
+activity.
+
+exploration, fine-tuning, Retrieval-Augmented Generation (RAG), and Agents, will form the 
+foundation of your portfolio. You are expected to demonstrate not only the completion of 
+practical tasks but also your understanding of the techniques applied and the results obtained. 
+ 
+This is an individual practical assessment. Rather than submitting separate reports for each 
+laboratory session, you are expected to maintain a single, organised repository that is updated 
+progressively throughout the module. 
+ 
+Task 
+ 
+You are required to complete the assigned laboratory activities and document your work in a 
+GitHub repository. 
+Each laboratory activity should be documented as a separate section or folder within your 
+repository. Your documentation should demonstrate the work completed and provide 
+sufficient evidence of your practical implementation. 
+For each laboratory activity, include the following: 
+ΓÇó 
+Laboratory Session: Laboratory number and title. 
+ΓÇó
+
+PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+Deliverables and Submissions 
+ 
+Format and Platform 
+ΓÇó 
+Maintain an individual GitHub repository for the practical assessment. 
+ΓÇó 
+Use Markdown files (README.md) to document each laboratory activity. 
+ΓÇó 
+Include relevant code files, Jupyter notebooks, screenshots, outputs, and experimental 
+results, where applicable. 
+ΓÇó 
+Organize the repository using meaningful folder names and file names. 
+ΓÇó 
+Ensure that all documentation is clear, readable, and properly organized. 
+ 
+Submission Requirements 
+ΓÇó 
+Submit the GitHub repository URL through DLE. 
+ΓÇó 
+Ensure that the repository contains all completed laboratory activities. 
+ΓÇó 
+The repository must be accessible to the lecturer for assessment. If using a private 
+repository, provide the lecturer with the necessary access permissions. 
+ΓÇó 
+Update the repository progressively thro
+Evidence checker raw response: 'SUFFICIENT'
+
+ANSWER:
+ {'answer': 'According to the provided evidence, the sections that must be included in the documentation of each laboratory activity are:\n\n1. Laboratory Session: Laboratory number and title.\n2. Objective: Briefly describe the purpose of the practical activity.\n3. Tasks and Implementation: Document the tasks performed, including relevant code, commands, configurations, or procedures.\n4. Results and Evidence: Include screenshots, model outputs, experimental results, or other supporting evidence.\n5. Observations: Briefly discuss the results obtained, challenges encountered, and important observations.\n6. Learning Outcomes: Summarize the practical knowledge and skills gained from the activity.\n\nNote that [Source 2] and [Source 3] also mention the use of a GitHub repository and Markdown files (README.md) to document each laboratory activity, but they do not provide a comprehensive list of required sections. The sections listed above are consistent with [Source 1].', 'sources': [{'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 9}, {'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 9}, {'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 11}]}

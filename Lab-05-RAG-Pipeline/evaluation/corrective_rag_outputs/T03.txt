@@ -1,0 +1,181 @@
+
+QUESTION: What is the universitys hostel accommodation fee for PUSL3205 students?
+
+RETRIEVED CONTEXT:
+ PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+General Guidance 
+ 
+Extenuating Circumstances 
+ 
+There may be a time during this module where you experience a serious situation which has a 
+significant impact on your ability to complete the assessments.  The definition of these can be 
+found in the University Policy on Extenuating Circumstances here: 
+https://www.plymouth.ac.uk/student-life/your-studies/essential-information/exams/exam-
+rules-and-regulations/extenuating-circumstances  
+ 
+Plagiarism 
+All of your work must be of your own words.  You must use references for your sources, 
+however you acquire them.  Where you wish to use quotations, these must be a very minor part 
+of your overall work. 
+ 
+To copy another personΓÇÖs work is viewed as plagiarism and is not allowed.  Any issues of 
+plagiarism and any form of academic dishonesty are treated very seriously.  All your work
+
+PUSL3205  
+Large Language Models and 
+Generative AI 
+ 
+20 CREDIT MODULE 
+ 
+ASSESSMENT: 50% Examination (E1) 
+        30% Coursework (C1) 
+        20% Practical (P1)  
+C1 : Individual Assignment 
+P1 : Individual Assignment  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+MODULE LEADER: Ms. Thilini Bakmeedeniya 
+ 
+ 
+MODULE AIMS 
+ΓÇó 
+Provide theoretical and practical knowledge of LLMs and Generative AI.  
+ΓÇó 
+Develop skills in transformer-based model implementation and fine-tuning.  
+ΓÇó 
+Enhance industry readiness through applied AI projects.  
+ΓÇó 
+Promote ethical and responsible AI practices.  
+ΓÇó 
+Prepare students for advanced study and professional roles in AI and Data Science 
+ 
+ASSESSED LEARNING OUTCOMES (ALO): 
+ 
+ 
+ 
+ 
+ 
+ 
+ΓÇó Explain the evolution and key concepts of LLMs and Generative AI  
+ΓÇó Implement transformer-based architectures  
+ΓÇó Fine-tune and evaluate LLMs using datasets  
+ΓÇó Evaluate ethical and societal impacts of LLMs  
+ΓÇó Design and implement an end-to-end AI system
+
+PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+ 
+Overview 
+ 
+This document contains all the necessary information pertaining to the assessment of 
+PUSL3205 Large Language Models and Generative AI. The module is assessed via 100% 
+coursework, across one C1 element: Individual Assignment. This assignment contributes 50% 
+of the overall module mark for PUSL3205 Large Language Models and Generative AI.  
+ 
+ 
+The sections that follow will detail the assessment tasks that are to be undertaken. Table 1 
+presents the submission and expected feedback dates. All assessments are to be submitted 
+
+Evidence checker raw response: 'INSUFFICIENT'
+
+QUESTION: What is the universitys hostel accommodation fee for PUSL3205 students?
+
+RETRIEVED CONTEXT:
+ PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+ 
+Overview 
+ 
+This document contains all the necessary information pertaining to the assessment of 
+PUSL3205 Large Language Models and Generative AI. The module is assessed via 100% 
+coursework, across one C1 element: Individual Assignment. This assignment contributes 50% 
+of the overall module mark for PUSL3205 Large Language Models and Generative AI.  
+ 
+ 
+The sections that follow will detail the assessment tasks that are to be undertaken. Table 1 
+presents the submission and expected feedback dates. All assessments are to be submitted 
+electronically via the respective DLE module pages before the stated deadlines. 
+ 
+ 
+Submission Deadline 
+Feedback 
+C1 : Coursework 
+(30%) 
+3/12/2026 
+Within 20 days of Submission 
+P1: Practical 
+(20%) 
+3/12/2026 
+Within 20 days of Submission 
+Table 1: Assessment Deadlines 
+ 
+All assessments have a deadline of 16:00 SL time (10:30 UK Winter / 11:30 UK Summer).
+
+PUSL3205  
+Large Language Models and 
+Generative AI 
+ 
+20 CREDIT MODULE 
+ 
+ASSESSMENT: 50% Examination (E1) 
+        30% Coursework (C1) 
+        20% Practical (P1)  
+C1 : Individual Assignment 
+P1 : Individual Assignment  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+MODULE LEADER: Ms. Thilini Bakmeedeniya 
+ 
+ 
+MODULE AIMS 
+ΓÇó 
+Provide theoretical and practical knowledge of LLMs and Generative AI.  
+ΓÇó 
+Develop skills in transformer-based model implementation and fine-tuning.  
+ΓÇó 
+Enhance industry readiness through applied AI projects.  
+ΓÇó 
+Promote ethical and responsible AI practices.  
+ΓÇó 
+Prepare students for advanced study and professional roles in AI and Data Science 
+ 
+ASSESSED LEARNING OUTCOMES (ALO): 
+ 
+ 
+ 
+ 
+ 
+ 
+ΓÇó Explain the evolution and key concepts of LLMs and Generative AI  
+ΓÇó Implement transformer-based architectures  
+ΓÇó Fine-tune and evaluate LLMs using datasets  
+ΓÇó Evaluate ethical and societal impacts of LLMs  
+ΓÇó Design and implement an end-to-end AI system
+
+PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+Practical Assignment Brief 
+This practical assessment requires you to develop and maintain an individual digital portfolio 
+documenting the practical activities completed throughout the laboratory sessions. The 
+portfolio will demonstrate your ability to apply the concepts, techniques, and tools introduced 
+during the module through hands-on implementation and experimentation. 
+ 
+You are required to maintain your portfolio using GitHub (or another lecturer-approved 
+platform).
+Evidence checker raw response: 'INSUFFICIENT'
+
+ANSWER:
+ {'answer': "I couldn't find sufficient evidence in the available university documents to answer this question accurately.", 'sources': []}

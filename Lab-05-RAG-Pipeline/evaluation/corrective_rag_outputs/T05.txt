@@ -1,0 +1,87 @@
+
+QUESTION: What technologies and tools are recommended for implementing the practical activities in PUSL3205?
+
+RETRIEVED CONTEXT:
+ PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+Practical Assignment Brief 
+This practical assessment requires you to develop and maintain an individual digital portfolio 
+documenting the practical activities completed throughout the laboratory sessions. The 
+portfolio will demonstrate your ability to apply the concepts, techniques, and tools introduced 
+during the module through hands-on implementation and experimentation. 
+ 
+You are required to maintain your portfolio using GitHub (or another lecturer-approved 
+platform). Each laboratory activity must be documented separately, including relevant 
+implementation details, code, notebooks, screenshots, outputs, and observations, where 
+applicable. 
+ 
+The practical activities covered during the module, including prompt engineering, LLM model 
+exploration, fine-tuning, Retrieval-Augmented Generation (RAG), and Agents, will form the
+
+PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+Deliverables and Submissions 
+ 
+Format and Platform 
+ΓÇó 
+Maintain an individual GitHub repository for the practical assessment. 
+ΓÇó 
+Use Markdown files (README.md) to document each laboratory activity. 
+ΓÇó 
+Include relevant code files, Jupyter notebooks, screenshots, outputs, and experimental 
+results, where applicable. 
+ΓÇó 
+Organize the repository using meaningful folder names and file names. 
+ΓÇó 
+Ensure that all documentation is clear, readable, and properly organized. 
+ 
+Submission Requirements 
+ΓÇó 
+Submit the GitHub repository URL through DLE. 
+ΓÇó 
+Ensure that the repository contains all completed laboratory activities. 
+ΓÇó 
+The repository must be accessible to the lecturer for assessment. If using a private 
+repository, provide the lecturer with the necessary access permissions. 
+ΓÇó 
+Update the repository progressively throughout the laboratory sessions rather than 
+uploading all activities at the end. 
+ΓÇó
+
+PUSL3205  
+Large Language Models and 
+Generative AI 
+ 
+20 CREDIT MODULE 
+ 
+ASSESSMENT: 50% Examination (E1) 
+        30% Coursework (C1) 
+        20% Practical (P1)  
+C1 : Individual Assignment 
+P1 : Individual Assignment  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+MODULE LEADER: Ms. Thilini Bakmeedeniya 
+ 
+ 
+MODULE AIMS 
+ΓÇó 
+Provide theoretical and practical knowledge of LLMs and Generative AI.  
+ΓÇó 
+Develop skills in transformer-based model implementation and fine-tuning.  
+ΓÇó 
+Enhance industry readiness through applied AI projects.  
+ΓÇó 
+Promote ethical and responsible AI practices.  
+ΓÇó 
+Prepare students for 
+Evidence checker raw response: 'SUFFICIENT'
+
+ANSWER:
+ {'answer': 'Based on the provided evidence, the recommended technologies and tools for implementing the practical activities in PUSL3205 are:\n\n* GitHub (or another lecturer-approved platform) for maintaining the individual digital portfolio.\n* Markdown files (README.md) for documenting each laboratory activity.\n* Code files and Jupyter notebooks for implementing and experimenting with LLMs and Generative AI.\n* Relevant code files, Jupyter notebooks, screenshots, outputs, and experimental results for each laboratory activity.\n\nNo specific tools or technologies are mentioned in the provided evidence for the practical activities, such as prompt engineering, LLM model exploration, fine-tuning, Retrieval-Augmented Generation (RAG), and Agents. However, the module aims to develop skills in transformer-based model implementation and fine-tuning, which implies the use of relevant libraries and frameworks.\n\nThere is no conflict in the provided evidence, as all the recommended technologies and tools are mentioned in the same document.', 'sources': [{'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 9}, {'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 11}, {'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 1}]}

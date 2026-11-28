@@ -1,0 +1,22 @@
+﻿TEST ID: T06
+QUESTION: How should students submit the PUSL3205 practical portfolio, and what must they ensure before submission?
+
+ANSWER:
+According to the PUSL3205 Enhanced Assessment Brief 26-27 (Page 12), students must submit their practical portfolio through GitHub (or another lecturer-approved platform).
+
+To ensure submission, students must:
+
+1. Maintain a well-structured, consistently organised, and easily navigable portfolio throughout the module (10% Repository Organisation and Presentation).
+2. Ensure that the repository contains all completed laboratory activities.
+3. Make the repository accessible to the lecturer for assessment. If using a private repository, provide the lecturer with the necessary access permissions.
+4. Update the repository progressively throughout the laboratory sessions rather than uploading all activities at the end.
+
+Additionally, the repository should be organized using meaningful folder names and file names, and all documentation should be clear, readable, and properly organized.
+
+SOURCES:
+1. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 12
+2. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 9
+3. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 11
+
+EVALUATION: PARTIALLY_CORRECT
+OBSERVATION: The baseline RAG system identified most repository requirements but omitted submitting the repository URL through DLE and including the required final reflection.

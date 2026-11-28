@@ -1,0 +1,15 @@
+﻿TEST ID: T03
+QUESTION: What is the university's hostel accommodation fee for PUSL3205 students?
+
+ANSWER:
+Unfortunately, the provided documents do not contain information about the hostel accommodation fee for PUSL3205 students. The documents appear to be related to the coursework assessment brief for the PUSL3205 Large Language Models and Generative AI module, covering topics such as repository organization, ethical reasoning, academic writing and referencing, and general guidance on extenuating circumstances and plagiarism.
+
+Therefore, I am unable to provide an answer to the question about the hostel accommodation fee.
+
+SOURCES:
+1. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 12
+2. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 8
+3. PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf — Page 15
+
+EVALUATION: CORRECT_ABSTENTION
+OBSERVATION: The baseline RAG system abstained instead of inventing a hostel accommodation fee, despite retrieving pages that did not contain the requested information.

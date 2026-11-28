@@ -1,0 +1,130 @@
+
+QUESTION: What is the purpose of the PUSL3205 practical portfolio?
+
+RETRIEVED CONTEXT:
+ PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+Practical Assignment Brief 
+This practical assessment requires you to develop and maintain an individual digital portfolio 
+documenting the practical activities completed throughout the laboratory sessions. The 
+portfolio will demonstrate your ability to apply the concepts, techniques, and tools introduced 
+during the module through hands-on implementation and experimentation. 
+ 
+You are required to maintain your portfolio using GitHub (or another lecturer-approved 
+platform). Each laboratory activity must be documented separately, including relevant 
+implementation details, code, notebooks, screenshots, outputs, and observations, where 
+applicable. 
+ 
+The practical activities covered during the module, including prompt engineering, LLM model 
+exploration, fine-tuning, Retrieval-Augmented Generation (RAG), and Agents, will form the
+
+PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+code, 
+notebooks, or 
+activity 
+records, as 
+applicable. 
+supporting 
+evidence. 
+Observations 
+and 
+Reflection 
+Provides 
+meaningful 
+observations, 
+discusses 
+challenges, 
+and 
+demonstrates 
+a clear 
+understanding 
+of the 
+learning 
+gained from 
+each activity. 
+Provides 
+relevant 
+observations 
+and good 
+reflection on 
+most 
+activities. 
+Provides basic 
+observations 
+and some 
+reflection on 
+the activities. 
+Provides 
+limited 
+observations 
+with little 
+reflection or 
+interpretation. 
+Provides no 
+meaningful 
+observations 
+or reflection. 
+10% 
+Repository 
+Organisation 
+and 
+Presentation 
+Maintains a 
+well-
+structured, 
+consistently 
+organised, 
+and easily 
+navigable 
+portfolio 
+throughout 
+the module. 
+Maintains a 
+well-
+organised 
+portfolio with 
+minor 
+inconsistencie
+s. 
+Portfolio is 
+accessible but 
+has some 
+organisational 
+or 
+presentation 
+issues. 
+Portfolio is 
+difficult to 
+navigate or 
+contains
+
+PUSL3205 Large Language Models and Generative AI Coursework Brief 26_27 
+ 
+Portfolio Structure 
+Your GitHub repository should follow a clear and organized structure. The following is a 
+suggested structure: 
+ 
+LLM-Practical-Portfolio/ 
+Γöé 
+Γö£ΓöÇΓöÇ README.md 
+Γöé 
+Γö£ΓöÇΓöÇ Lab-01-Machine-Learning/ 
+Γöé   Γö£ΓöÇΓöÇ README.md 
+Γöé   Γö£ΓöÇΓöÇ notebook/ 
+Γöé   ΓööΓöÇΓöÇ screenshots/ 
+Γöé 
+Γö£ΓöÇΓöÇ Lab-02-LLM-Everyday-Life/ 
+Γöé   Γö£ΓöÇΓöÇ README.md 
+Γöé   Γö£ΓöÇΓöÇ group-activity/ 
+Γöé   Γöé   Γö£ΓöÇΓöÇ group-members.md 
+Γöé   Γöé   Γö£ΓöÇΓöÇ activity-outcomes.md 
+Γöé   Γöé   ΓööΓöÇΓöÇ discussion-summary.md 
+Γöé   ΓööΓöÇΓöÇ screenshots/ 
+Γöé 
+Γö£ΓöÇΓöÇ Lab-03-Tiny-Transformer/ 
+Γöé   Γö£ΓöÇΓöÇ
+Evidence checker raw response: 'SUFFICIENT'
+
+ANSWER:
+ {'answer': "According to the provided evidence, the purpose of the PUSL3205 practical portfolio is to demonstrate the student's ability to apply the concepts, techniques, and tools introduced during the module through hands-on implementation and experimentation.\n\nThe portfolio is required to be maintained using GitHub (or another lecturer-approved platform) and should include documentation of each laboratory activity, including relevant implementation details, code, notebooks, screenshots, outputs, and observations.\n\nThe portfolio is assessed based on its organization, presentation, and content, with specific criteria outlined in the assessment brief. The criteria include:\n\n* Maintaining a well-structured, consistently organized, and easily navigable portfolio throughout the module (10%)\n* Maintaining a well-organized portfolio with minor inconsistencies (10%)\n* Portfolio is accessible but has some organizational or presentation issues (10%)\n* Portfolio is difficult to navigate or contains significant organizational or presentation issues (10%)\n\nThe suggested structure for the portfolio is also provided, with a clear and organized hierarchy of folders and files, including README.md, lab-specific folders, and final reflection.\n\nIn summary, the purpose of the PUSL3205 practical portfolio is to assess the student's ability to apply the concepts and techniques learned during the module, and to evaluate the organization, presentation, and content of the portfolio.", 'sources': [{'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 9}, {'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 12}, {'document': 'PUSL3205_Enchanced_Assessment_Brief_26-27__1_.pdf', 'page': 10}]}
