@@ -1,6 +1,16 @@
 
 # Lab 05 – Corrective and Evidence-Verified RAG
 
+
+## Selected Lab Activity
+
+**Group 3 – Corrective and Evidence-Verified RAG**
+
+This practical activity focuses on developing an enhanced Retrieval-Augmented Generation (RAG) system with evidence verification, query rewriting, retry retrieval, and abstention mechanisms.
+
+The implementation investigates whether corrective retrieval can reduce unsupported answers and improve abstention accuracy in a university knowledge assistant.
+
+
 ## 1. Laboratory Session
 
 **Module:** PUSL3205 – Large Language Models and Generative AI  
