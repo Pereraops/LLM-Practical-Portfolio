@@ -4,4 +4,4 @@ T02,PARTIALLY_CORRECT,PARTIALLY_CORRECT,"Identified module weighting but did not
 T03,CORRECT_ABSTENTION,CORRECT_ABSTENTION,"Correctly abstained because hostel fee information was unavailable.","Correctly abstained after evidence checking and retry."
 T04,CORRECT,CORRECT,"Identified all six required documentation sections.","Identified all six required documentation sections."
 T05,CORRECT,PARTIALLY_CORRECT,"Identified portfolio tools without inventing a specific implementation stack.","Identified portfolio tools but inferred implementation technologies not supported by evidence."
-T06,PARTIALLY_CORRECT,CORRECT,"Missed some important submission requirements.","Covered the main submission requirements, including DLE submission and lecturer access."
+T06,PARTIALLY_CORRECT,MOSTLY_CORRECT,"Missed some important submission requirements.","Covered the main submission requirements but incorrectly presented GitHub as the only permitted platform."

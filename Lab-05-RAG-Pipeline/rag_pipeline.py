@@ -306,12 +306,14 @@ def ask_university(question):
             break
 
         # Rewrite the question.
+        print("Retry triggered: Initial evidence is insufficient.")
         rewritten_question = rewrite_query(
             question,
             docs
         )
 
         # Retrieve again using the rewritten query.
+        print(f"Rewritten query: {rewritten_question}")
         retry_docs = retrieve_and_rerank(
             rewritten_question
         )
@@ -325,6 +327,7 @@ def ask_university(question):
             question,
             retry_docs
         )
+        print(f"Retry evidence sufficient: {retry_evidence_found}")
 
         # Replace the previous documents
         # with the retry results.

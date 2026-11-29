@@ -97,12 +97,18 @@ The evaluation covered:
 
 | Evaluation Metric | Basic RAG | Corrective RAG |
 |---|---:|---:|
-| Correct answers | 2 | 2 |
+| Correct answers | 2 | 1 |
 | Correct abstentions | 1 | 1 |
+| Mostly correct answers | 0 | 1 |
 | Partially correct answers | 3 | 3 |
-| Strict accuracy | 50% | 50% |
+| **Strict accuracy** | **50%** | **33.3%** |
 
-Strict accuracy counts fully correct answers and correct abstentions as successful outcomes.
+Strict accuracy counts only fully correct answers and correct abstentions as successful outcomes. Mostly correct and partially correct answers are not counted as fully successful.
+
+The strict accuracy calculations are:
+
+- **Basic RAG:** (2 + 1) / 6 × 100 = 50%
+- **Corrective RAG:** (1 + 1) / 6 × 100 = 33.3%
 
 ### 4.3 Retry Mechanism Results
 
@@ -126,15 +132,14 @@ The evaluation files are available in the `evaluation/` directory:
 - `screenshots/` – Application screenshots showing test results.
 
 
-
 ## 5. Observations
 
 The experimental results provided several observations about the performance of the two RAG approaches.
 
-1. Both Basic RAG and Corrective RAG achieved 50% strict accuracy on the six-question evaluation dataset.
-2. Corrective RAG successfully used query rewriting and a second retrieval attempt to recover sufficient evidence for T02.
+1. Basic RAG achieved 50% strict accuracy, while Corrective RAG achieved 33.3% strict accuracy on the six-question evaluation dataset.
+2. Corrective RAG successfully used query rewriting and a second retrieval attempt to recover sufficient evidence for T02. However, the generated answer still contained an incorrect assessment weighting.
 3. For T03, the system correctly abstained after both evidence checks identified insufficient evidence.
-4. Corrective RAG improved the response to T06 by including important portfolio submission requirements.
+4. Corrective RAG improved the response to T06 from `PARTIALLY_CORRECT` to `MOSTLY_CORRECT` by covering more of the important portfolio submission requirements. However, GitHub is not the only permitted platform.
 5. The evidence checker produced a false-positive `SUFFICIENT` decision for T05, allowing unsupported inferences in the generated answer.
 
 ### Limitations
@@ -144,6 +149,7 @@ The experimental results provided several observations about the performance of 
 - Retrieval precision and recall were not systematically measured.
 - Response latency and computational costs were not systematically evaluated.
 - The results cannot establish a statistically significant performance improvement.
+- The evaluation relied on manual assessment of generated answers.
 
 ## 6. Learning Outcomes
 
@@ -153,13 +159,11 @@ Through this practical activity, the following learning outcomes were achieved:
 - Implementing document ingestion, embedding generation and vector-based retrieval.
 - Applying Cross-Encoder reranking to improve retrieval relevance.
 - Developing evidence verification and query-rewriting mechanisms.
-- Implementing retry and abstention strategies.
-- Evaluating and comparing Basic RAG and Corrective RAG.
-- Identifying limitations and trade-offs in retrieval quality and answer reliability.
+- Implementing retry and abstention strategies to improve answer reliability.
+- Evaluating and comparing Basic RAG and Corrective RAG approaches.
+- Identifying limitations and trade-offs in retrieval quality, answer reliability and system complexity.
 
-The experiment demonstrated that corrective retrieval can support evidence recovery and appropriate abstention. However, further improvements to evidence verification and larger-scale evaluation are necessary to improve overall answer reliability.
-
-
+The experiment demonstrated that corrective retrieval can support evidence recovery and appropriate abstention. However, the evaluation also highlighted limitations in evidence verification, including false-positive decisions. Further improvements and larger-scale evaluation are necessary to improve overall answer reliability.
 
 ## 7. Installation and Usage
 
