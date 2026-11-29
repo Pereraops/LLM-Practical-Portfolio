@@ -133,14 +133,12 @@ The retry mechanism recovered sufficient evidence in one of the two retry attemp
 
 The evaluation files are available in the `evaluation/` directory:
 
-- `evaluation_dataset.csv` – Test questions and evaluation records.
+- `evaluation_dataset.csv` – Test questions, reference answers and evaluation records.
 - `comparison_results.csv` – Basic RAG and Corrective RAG comparison.
 - `retry_analysis.csv` – Retry mechanism results.
-- `experimental_analysis.md` – Detailed experimental findings.
-- `basic_rag_outputs/` – Basic RAG responses.
-- `corrective_rag_outputs/` – Corrective RAG responses.
-- `screenshots/` – Application screenshots showing test results.
-
+- `corrective_rag_architecture.md` – Proposed system architecture.
+- `experimental_analysis.md` – Detailed experimental findings and limitations.
+- `screenshots/` – Application screenshots showing the six Corrective RAG test cases, stored in `evaluation/screenshots/`.
 
 ## 5. Observations
 
