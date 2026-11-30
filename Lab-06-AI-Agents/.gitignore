@@ -1,0 +1,13 @@
+# Python virtual environment
+lab06_env/
+
+# SQLite database containing personal information
+Notebooks/Part-B/memory.db
+
+# Keep these files locally for further editing
+README.md
+requirements.txt
+
+# Python temporary files
+__pycache__/
+*.pyc
