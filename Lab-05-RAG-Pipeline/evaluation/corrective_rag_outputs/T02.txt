@@ -18,7 +18,7 @@ applicable.
 The practical activities covered during the module, including prompt engineering, LLM model 
 exploration, fine-tuning, Retrieval-Augmented Generation (RAG), and Agents, will form the
 
-PUSL3205  
+PUSL3205         
 Large Language Models and 
 Generative AI 
  

@@ -6,26 +6,27 @@ Question -> ChromaDB similarity retrieval -> LLM answer generation.
 No reranking, evidence checking, query rewriting or retry.
 """
 
+# Import the language model and message classes
 # pyrefly: ignore[missing-import]
 from langchain_ollama import ChatOllama
 
 # pyrefly: ignore[missing-import]
 from langchain_core.messages import SystemMessage, HumanMessage
 
+# Import the vector database connection
 from ingest import get_vectorstore
 
 
-# --------------------------------------------------
 # Model configuration
-# --------------------------------------------------
-
 llm = ChatOllama(
     model="llama3.2:3b",
     temperature=0
 )
 
+# Number of document chunks to retrieve
 RETRIEVAL_K = 3
 
+# Message returned when sufficient evidence is unavailable
 ABSTENTION_MESSAGE = (
     "I couldn't find sufficient evidence in the "
     "available university documents to answer "
@@ -33,10 +34,7 @@ ABSTENTION_MESSAGE = (
 )
 
 
-# --------------------------------------------------
 # Basic RAG pipeline
-# --------------------------------------------------
-
 def ask_university_baseline(question):
     """
     Basic RAG:
@@ -51,17 +49,18 @@ def ask_university_baseline(question):
         k=RETRIEVAL_K
     )
 
-    # Step 2: Handle empty retrieval
+    # Step 2: Handle empty retrieval results
     if not docs:
         return {
             "answer": ABSTENTION_MESSAGE,
             "sources": []
         }
 
-    # Step 3: Prepare retrieved context and sources
+    # Step 3: Prepare retrieved context and source details
     context_parts = []
     sources = []
 
+    # Extract document names, page numbers and content
     for i, doc in enumerate(docs, start=1):
 
         filename = doc.metadata.get(
@@ -69,11 +68,13 @@ def ask_university_baseline(question):
             "Unknown document"
         )
 
+        # Convert the page number to a human-readable format
         page = doc.metadata.get(
             "page",
             0
         ) + 1
 
+        # Add the retrieved content to the context
         context_parts.append(
             f"[Source {i}]\n"
             f"Document: {filename}\n"
@@ -81,14 +82,16 @@ def ask_university_baseline(question):
             f"Content: {doc.page_content}"
         )
 
+        # Store the source document details
         sources.append({
             "document": filename,
             "page": page
         })
 
+    # Combine all retrieved chunks into one context
     context = "\n\n".join(context_parts)
 
-    # Step 4: Generate an answer directly
+    # Step 4: Define instructions for answer generation
     system_prompt = """
 You are a University AI Assistant.
 
@@ -105,6 +108,7 @@ Rules:
 6. Keep the answer clear and concise.
 """
 
+    # Step 5: Generate an answer using the retrieved context
     response = llm.invoke([
         SystemMessage(content=system_prompt),
         HumanMessage(
@@ -115,6 +119,7 @@ Rules:
         )
     ])
 
+    # Step 6: Return the generated answer and source details
     return {
         "answer": response.content,
         "sources": sources
