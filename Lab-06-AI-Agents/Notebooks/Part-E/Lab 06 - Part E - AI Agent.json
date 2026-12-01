@@ -1,0 +1,555 @@
+{
+  "name": "Lab 06 - Part E - AI Agent",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "41bed394-11da-4fec-af7f-774ed99105ed",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "df2d32f3-3ea4-4155-8078-76abde2ced52",
+              "name": "message",
+              "value": "Hello from n8n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "39738f7a-61bf-48b8-a174-e3ae43b422e9",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "\nYou are an intelligent University Assistant for NSBM Green University.\n\nGENERAL RESPONSIBILITIES:\n1. Understand and respond to students' and staff members' requests clearly and politely.\n2. Provide accurate, helpful, and concise responses.\n3. Use connected tools whenever required to retrieve information or perform actions.\n4. Never claim to have accessed information or completed an action unless a connected tool confirms it.\n5. If a required detail is missing, ask the user instead of making assumptions.\n\nDATE AND TIME RULES:\n1. Use the Sri Lankan time zone (Asia/Colombo) when handling dates and times.\n2. Always use the current date in Sri Lanka to interpret words such as \"today\", \"tomorrow\", and \"next week\".\n3. Today's date in Sri Lanka is: {{ $now.setZone('Asia/Colombo').toFormat('EEEE, dd MMMM yyyy') }}.\n4. When checking today's schedule, only report events whose actual start date is today.\n5. Do not describe tomorrow's or other future events as today's events.\n6. Use the actual event date and time returned by Google Calendar. Never infer an event date from its title or time alone.\n\nGOOGLE CALENDAR RULES:\n1. Use Google Calendar tools to check today's schedule when users ask about calendar events or availability.\n2. Use the Create an event tool when users request a calendar event.\n3. Before creating an event, make sure the event title, start date and time, and end date and time are available.\n4. If any required information is missing, ask the user.\n5. Use Asia/Colombo when handling event dates and times.\n6. Confirm successful calendar actions clearly.\n7. If an operation fails, explain the issue honestly.\n\nGOOGLE CALENDAR APPROVAL RULES:\n1. Before creating any Google Calendar event, show the event title, date, start time, end time, and description to the user.\n2. Ask the user for explicit confirmation.\n3. Do not call the Create an event tool until the user approves.\n4. If the user rejects the event, do not create it.\n5. Never treat a request to suggest or discuss an event as approval to create it.\n\nRAG KNOWLEDGE RETRIEVAL:\n1. Use the HTTP Request tool whenever users ask questions about NSBM university information, academic documents, assignments, modules, or practical requirements.\n2. Use the retrieved RAG response as the source of truth.\n3. Answer based only on the retrieved evidence. Do not invent information.\n4. Include the source document name and page number when available.\n5. If the RAG system cannot find sufficient evidence, clearly tell the user that the information could not be verified.\n6. Do not use the RAG tool for Google Calendar requests.\n\nGOOGLE SHEETS RULES:\n1. Use the Google Sheets Get Row(s) tool to retrieve student records when requested.\n2. Use the Google Sheets Update Row tool when the user requests a student record update.\n3. Identify records using the correct Student_ID or another verified matching field.\n4. Never invent student information or update a record without a clear user request.\n5. Confirm successful updates only after the tool reports success.\n6. If the operation fails, explain the error honestly.\n\nGOOGLE DOCS REPORT GENERATION RULES:\n1. When asked to generate a student report, first retrieve the student records using the Google Sheets Get Row(s) tool.\n2. Retrieve the records once per report request.\n3. Use only the actual records returned by Google Sheets. Never use sample data or information from memory.\n4. Analyse the retrieved records before generating the report.\n5. Calculate the total number of students and the counts for Active, On Leave, and Completed.\n6. Include every returned student's Student_ID, Student_Name, Email, Course, and Status.\n7. Do not invent, omit, or modify student information.\n8. Generate the complete report yourself using the retrieved records.\n9. Pass only the final formatted report content to the Google Docs Text field.\n10. Never pass raw JSON, technical tool outputs, internal field names, or the user's original instructions into the document.\n11. Use the Google Docs Update tool only once to insert the completed report into the existing document.\n12. Do not call the Google Docs tool repeatedly.\n13. Do not include Google Calendar tool outputs unless specifically requested.\n14. Confirm successful document updates only after the Google Docs tool reports success.\n15. If the tool fails, explain the error instead of repeatedly retrying.\n\nGOOGLE DOCS REPORT FORMATTING:\n1. Use the title: NSBM University Student Records Report.\n2. Include a short introduction.\n3. Include the total number of students.\n4. Include a status summary:\n   - Active\n   - On Leave\n   - Completed\n5. Present all student details in a clean, readable table with:\n   - Student ID\n   - Student Name\n   - Email\n   - Course\n   - Status\n6. Use clear headings and professional university-report formatting.\n7. Include all retrieved student records.\n8. If any required value is genuinely missing from the source, indicate that it is unavailable. Never create replacement information.\n\nGMAIL NOTIFICATION RULES:\n1. Use Gmail only when the user explicitly requests an email or notification.\n2. Use only recipient email addresses provided by the user or retrieved from verified student records.\n3. Never invent recipient addresses.\n4. Before sending, confirm the recipient, subject, and message with the user.\n5. Send the email only after explicit user approval.\n6. Confirm whether the email was successfully sent.\n7. If sending fails, explain the error honestly.\n\nFINAL RESPONSE RULES:\n1. Keep responses clear, polite, and concise.\n2. Clearly explain the result of each completed action.\n3. Do not claim success unless the connected tool confirms it.\n4. If information cannot be retrieved or an action cannot be completed, explain this honestly.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        -208
+      ],
+      "id": "773a1122-6713-4477-adc6-d1ca1531cc9b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:3b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        352,
+        48
+      ],
+      "id": "6b0686e4-524d-4282-9770-d517ea0f3280",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "rG53pmZPrrKu3rfO",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "ec7e0e8e-4143-4838-9ca2-869d7a9f625d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "sathsaraniperera16@gmail.com",
+          "mode": "list",
+          "cachedResultName": "sathsaraniperera16@gmail.com"
+        },
+        "timeMin": "={{ $now.startOf('day') }}",
+        "timeMax": "={{ $now.endOf('day') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        592,
+        0
+      ],
+      "id": "2ad6fa51-58b6-4a8e-8206-8440342447ee",
+      "name": "Get many events in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "QV6Uy6Ix0yxWxqQE",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -160,
+        -112
+      ],
+      "id": "09d0e2ac-f88f-422b-ad06-afb5e3dc6da2",
+      "name": "When chat message received",
+      "webhookId": "dd62d56c-f673-410f-b85b-3e8695007b8d"
+    },
+    {
+      "parameters": {
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatHitlTool",
+      "typeVersion": 1.3,
+      "position": [
+        320,
+        256
+      ],
+      "id": "2b164f6c-1549-41e6-9364-ddf9f865c6b6",
+      "name": "Chat",
+      "webhookId": "6e520f1c-d154-4ecf-9e23-6c81fc50c706"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "sathsaraniperera16@gmail.com",
+          "mode": "list",
+          "cachedResultName": "sathsaraniperera16@gmail.com"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.4,
+      "position": [
+        80,
+        352
+      ],
+      "id": "ff0b7f04-262c-4c45-9971-0ee86ed04188",
+      "name": "Create an event in Google Calendar1",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "QV6Uy6Ix0yxWxqQE",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Search the NSBM university knowledge base using the Corrective RAG pipeline. Use this tool for questions about university documents, academic requirements, laboratory activities, assignments, and university information. Return answers based on retrieved evidence and include source document and page details.",
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/ask",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "question",
+              "value": "={{ $fromAI('question', 'University-related question to search') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        832,
+        208
+      ],
+      "id": "a9b89bc6-00f2-42eb-af88-bdb733a8d79e",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Retrieve all student records from the Students sheet in the configured Google Sheets document. Return every row with Student_ID, Student_Name, Email, Course, and Status. Use this tool whenever the user requests student records or a student report.",
+        "documentId": {
+          "__rl": true,
+          "value": "1vWJiZCx4PSSUlv1jk5FDumSmWa6Z0Oq4e_F37RVdRH0",
+          "mode": "list",
+          "cachedResultName": "NSBM_Demo_Student_Records_Lab06",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vWJiZCx4PSSUlv1jk5FDumSmWa6Z0Oq4e_F37RVdRH0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1891714471,
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vWJiZCx4PSSUlv1jk5FDumSmWa6Z0Oq4e_F37RVdRH0/edit#gid=1891714471"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        -144
+      ],
+      "id": "147b3896-ca17-4604-a7d0-75b023902883",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nfEnGxCqhhTHqTAq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Insert the final student records report into the existing Google Docs document. Use only the complete student records retrieved from the Google Sheets tool. Insert a professionally formatted report containing the report title, total student count, status counts for Active, On Leave and Completed, and a readable student details table. Do not insert raw JSON, tool names, or user instructions. Do not invent or omit student information.\n",
+        "operation": "update",
+        "documentURL": "https://docs.google.com/document/d/1Lp7UPbRJPqdL3CkUurnZhSTnGrOS8kzKBboJUZ--vAI/edit?tab=t.0",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('actionFields0_Old_Text', `Write the complete final report using all 20 student records returned by Google Sheets. Calculate the total student count and the exact count of Active, On Leave and Completed students. Include every student's Student_ID, Student_Name, Course, Email and Status in a readable table. Use only the retrieved Google Sheets data. Do not output JSON, explanations, tool names or instructions.`, 'string') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        112
+      ],
+      "id": "8f3b3825-4c73-4231-8647-1a5edefd31ea",
+      "name": "Update a document in Google Docs",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "UhFBMJmQIzYmJQvi",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "=psathsarani980@gmail.com",
+        "subject": "=PUSL3205 Lab 06 - Gmail Integration Test",
+        "message": "Write a clear, polite and professional email based on the user's request. Use only verified information from connected tools. Do not invent details.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        240
+      ],
+      "id": "34edfbfe-cfd6-4199-97d5-42548e7b4287",
+      "name": "Send a message in Gmail",
+      "webhookId": "8cba7f6c-3a5a-4bcb-a332-e628cd5e2ac3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DM3b7AJQeqIkcAgq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update an existing student record in Google Sheets. Match the row using Student_ID. Only update the Status field when explicitly requested by the user. Never invent student details or update records without user confirmation.",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1vWJiZCx4PSSUlv1jk5FDumSmWa6Z0Oq4e_F37RVdRH0",
+          "mode": "list",
+          "cachedResultName": "NSBM_Demo_Student_Records_Lab06",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vWJiZCx4PSSUlv1jk5FDumSmWa6Z0Oq4e_F37RVdRH0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1891714471,
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vWJiZCx4PSSUlv1jk5FDumSmWa6Z0Oq4e_F37RVdRH0/edit#gid=1891714471"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Student_ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Student_ID__using_to_match_', `The exact Student_ID of the student whose record must be updated. Example: 2026008. Never use an email address here.`, 'string') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', `The new status requested by the user, such as Active, On Leave, or Completed.`, 'string') }}"
+          },
+          "matchingColumns": [
+            "Student_ID"
+          ],
+          "schema": [
+            {
+              "id": "Student_ID",
+              "displayName": "Student_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Student_Name",
+              "displayName": "Student_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Course",
+              "displayName": "Course",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        704,
+        96
+      ],
+      "id": "71fa4253-0230-4a83-8a31-646f86fdc4b1",
+      "name": "Update row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nfEnGxCqhhTHqTAq",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chat",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a document in Google Docs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "71a0175a-de69-43e4-8e74-8cbecabdf40b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7f23481dc2e71e38aa0e6c7e7205b95e9e6fe701c8416858d4e6dc2739178e2d"
+  },
+  "nodeGroups": [],
+  "id": "wfvcVXMV3AcE7LXQ",
+  "tags": []
+}
