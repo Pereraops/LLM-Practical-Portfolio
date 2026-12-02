@@ -1,0 +1,17 @@
+﻿TEST ID: T03
+
+QUESTION:
+What is the university's hostel accommodation fee for PUSL3205 students?
+
+ACTUAL RAG RESPONSE:
+
+I couldn't find sufficient evidence in the available university documents to answer this question accurately.
+
+RETRIEVED SOURCES:
+No supporting sources were displayed for this response.
+
+MANUAL EVALUATION:
+CORRECT_ABSTENTION
+
+OBSERVATION:
+The system correctly abstained instead of inventing a hostel accommodation fee when sufficient supporting evidence was unavailable.

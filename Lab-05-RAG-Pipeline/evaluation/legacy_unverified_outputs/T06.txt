@@ -1,0 +1,33 @@
+﻿TEST ID: T06
+
+QUESTION:
+How should students submit the PUSL3205 practical portfolio, and what must they ensure before submission?
+
+ACTUAL RAG RESPONSE:
+
+According to the provided evidence, students must submit the PUSL3205 practical portfolio through a GitHub repository.
+
+To ensure submission, students must:
+
+1. Maintain an individual GitHub repository for the practical assessment.
+2. Use Markdown files (README.md) to document each laboratory activity.
+3. Include relevant code files, Jupyter notebooks, screenshots, outputs, and experimental results, where applicable.
+4. Organize the repository using meaningful folder names and file names.
+5. Ensure that all documentation is clear, readable, and properly organized.
+6. Submit the GitHub repository URL through DLE.
+7. Ensure that the repository contains all completed laboratory activities.
+8. The repository must be accessible to the lecturer for assessment. If using a private repository, provide the lecturer with the necessary access permissions.
+9. Update the repository progressively throughout the laboratory sessions rather than uploading all activities at the end.
+
+The submission deadline for the practical assignment is 3/12/2026, 16:00 SL time (10:30 UK Winter / 11:30 UK Summer), and feedback will be provided within 20 days of submission.
+
+There is no conflict in the provided evidence, as all requirements for submission are clearly stated.
+
+RETRIEVED SOURCES:
+Original retrieved sources were not included in the text provided for this test.
+
+MANUAL EVALUATION:
+MOSTLY_CORRECT
+
+OBSERVATION:
+The system identified the main submission requirements, deadline, and feedback period. However, it incorrectly presented GitHub as the only permitted platform instead of allowing another lecturer-approved platform.

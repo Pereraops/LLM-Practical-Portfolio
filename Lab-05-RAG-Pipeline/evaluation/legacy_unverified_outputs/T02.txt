@@ -1,0 +1,29 @@
+﻿TEST ID: T02
+
+QUESTION:
+What are the assessment weightings for the PUSL3205 practical portfolio?
+
+ACTUAL RAG RESPONSE:
+
+According to the provided evidence, the assessment weighting for the PUSL3205 practical portfolio is not explicitly stated. However, it is mentioned that the practical assignment contributes 20% of the overall module mark for PUSL3205 Large Language Models and Generative AI.
+
+The document [Source 3] provides more information about the practical assignment, stating that it requires the development and maintenance of an individual digital portfolio documenting practical activities completed throughout laboratory sessions. The portfolio is expected to demonstrate the ability to apply concepts, techniques, and tools introduced during the module through hands-on implementation and experimentation.
+
+It is worth noting that the document [Source 2] lists the assessment weightings as follows:
+
+- Examination (E1): 30%
+- Coursework (C1): 30%
+- Practical (P1): 20%
+
+However, the practical assignment is not explicitly stated as a separate component with a 20% weighting. The conflict between the two sources is unclear, and further clarification would be needed to determine the exact weighting of the practical portfolio.
+
+RETRIEVED SOURCES:
+[Source 1] PUSL3205 Enhanced Assessment Brief — Page 2
+[Source 2] PUSL3205 Enhanced Assessment Brief — Page 1
+[Source 3] PUSL3205 Enhanced Assessment Brief — Page 9
+
+MANUAL EVALUATION:
+PARTIALLY_CORRECT
+
+OBSERVATION:
+The system identified the 20% practical module weighting but did not clearly distinguish it from the separate practical portfolio marking rubric.

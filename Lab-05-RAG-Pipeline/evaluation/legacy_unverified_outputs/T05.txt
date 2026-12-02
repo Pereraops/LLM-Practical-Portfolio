@@ -1,0 +1,28 @@
+﻿TEST ID: T05
+
+QUESTION:
+What technologies and tools are recommended for implementing the practical activities in PUSL3205?
+
+ACTUAL RAG RESPONSE:
+
+Based on the provided evidence, the recommended technologies and tools for implementing the practical activities in PUSL3205 are:
+
+- GitHub (or another lecturer-approved platform) for maintaining the individual digital portfolio.
+- Markdown files (README.md) for documenting each laboratory activity.
+- Code files and Jupyter notebooks for implementing and experimenting with LLMs and Generative AI.
+- Relevant code files, Jupyter notebooks, screenshots, outputs, and experimental results for each laboratory activity.
+
+No specific tools or technologies are mentioned in the provided evidence for the practical activities, such as prompt engineering, LLM model exploration, fine-tuning, Retrieval-Augmented Generation (RAG), and Agents. However, the module aims to develop skills in transformer-based model implementation and fine-tuning, which implies the use of relevant libraries and frameworks.
+
+There is no conflict in the provided evidence, as all the recommended technologies and tools are mentioned in the same document.
+
+RETRIEVED SOURCES:
+[Source 1] PUSL3205 Enhanced Assessment Brief — Page 9
+[Source 2] PUSL3205 Enhanced Assessment Brief — Page 11
+[Source 3] PUSL3205 Enhanced Assessment Brief — Page 1
+
+MANUAL EVALUATION:
+PARTIALLY_CORRECT
+
+OBSERVATION:
+The system identified the portfolio tools correctly but inferred possible implementation technologies that were not explicitly recommended in the cited evidence.

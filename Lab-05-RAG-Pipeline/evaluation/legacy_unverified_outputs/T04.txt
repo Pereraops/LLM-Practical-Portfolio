@@ -1,0 +1,28 @@
+﻿TEST ID: T04
+
+QUESTION:
+What sections must be included in the documentation of each laboratory activity?
+
+ACTUAL RAG RESPONSE:
+
+According to the provided evidence, the sections that must be included in the documentation of each laboratory activity are:
+
+1. Laboratory Session: Laboratory number and title.
+2. Objective: Briefly describe the purpose of the practical activity.
+3. Tasks and Implementation: Document the tasks performed, including relevant code, commands, configurations, or procedures.
+4. Results and Evidence: Include screenshots, model outputs, experimental results, or other supporting evidence.
+5. Observations: Briefly discuss the results obtained, challenges encountered, and important observations.
+6. Learning Outcomes: Summarize the practical knowledge and skills gained from the activity.
+
+Note that [Source 2] and [Source 3] also mention the use of a GitHub repository and Markdown files (README.md) to document each laboratory activity, but they do not provide a comprehensive list of required sections. The sections listed above are consistent with [Source 1].
+
+RETRIEVED SOURCES:
+[Source 1] PUSL3205 Enhanced Assessment Brief — Page 9
+[Source 2] PUSL3205 Enhanced Assessment Brief — Page 9
+[Source 3] PUSL3205 Enhanced Assessment Brief — Page 11
+
+MANUAL EVALUATION:
+CORRECT
+
+OBSERVATION:
+The system accurately identified all six required documentation sections and provided relevant supporting source references.

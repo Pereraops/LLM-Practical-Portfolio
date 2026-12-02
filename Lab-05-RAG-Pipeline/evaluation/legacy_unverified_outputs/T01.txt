@@ -1,0 +1,32 @@
+﻿TEST ID: T01
+
+QUESTION:
+What is the purpose of the PUSL3205 practical portfolio?
+
+ACTUAL RAG RESPONSE:
+
+According to the provided evidence, the purpose of the PUSL3205 practical portfolio is to demonstrate the student's ability to apply the concepts, techniques, and tools introduced during the module through hands-on implementation and experimentation.
+
+The portfolio is required to be maintained using GitHub (or another lecturer-approved platform) and should include documentation of each laboratory activity, including relevant implementation details, code, notebooks, screenshots, outputs, and observations.
+
+The portfolio is assessed based on its organization, presentation, and content, with specific criteria outlined in the assessment brief. The criteria include:
+
+- Maintaining a well-structured, consistently organized, and easily navigable portfolio throughout the module (10%)
+- Maintaining a well-organized portfolio with minor inconsistencies (10%)
+- Portfolio is accessible but has some organizational or presentation issues (10%)
+- Portfolio is difficult to navigate or contains significant organizational or presentation issues (10%)
+
+The suggested structure for the portfolio is also provided, with a clear and organized hierarchy of folders and files, including README.md, lab-specific folders, and final reflection.
+
+In summary, the purpose of the PUSL3205 practical portfolio is to assess the student's ability to apply the concepts and techniques learned during the module, and to evaluate the organization, presentation, and content of the portfolio.
+
+RETRIEVED SOURCES:
+[Source 1] PUSL3205 Assessment Brief — Page 9
+[Source 2] PUSL3205 Assessment Brief — Page 12
+[Source 3] PUSL3205 Assessment Brief — Page 10
+
+MANUAL EVALUATION:
+PARTIALLY_CORRECT
+
+OBSERVATION:
+The purpose was explained correctly, but the system incorrectly interpreted performance descriptions under repository organisation as separate assessment criteria.
