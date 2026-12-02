@@ -2,85 +2,62 @@
 
 # Labsheet 06: Building Tool-Using AI Agents
 
-This repository contains the practical implementations for Labsheet 06. The laboratory explores tool-using AI agents, local language models, memory, Retrieval-Augmented Generation (RAG), Google Calendar integration, and workflow automation using n8n.
-
----
+This laboratory explores the development of AI agents that can interact with external tools, maintain persistent memory, retrieve information using Retrieval-Augmented Generation (RAG), connect with Google services, and automate multi-step tasks using n8n.
 
 ## Table of Contents
 
-1. [Laboratory Overview](#1-laboratory-overview)
-2. [Laboratory Objectives](#2-laboratory-objectives)
-3. [Technologies and Tools](#3-technologies-and-tools)
-4. [Project Structure](#4-project-structure)
-5. [Part A – Calculator and Multiple-Tool AI Agent](#5-part-a--calculator-and-multiple-tool-ai-agent)
-6. [Part B – AI Agent with Memory](#6-part-b--ai-agent-with-memory)
-7. [Part C – RAG-Powered AI Agent](#7-part-c--rag-powered-ai-agent)
-8. [Part D – Google Calendar AI Agent](#8-part-d--google-calendar-ai-agent)
-9. [Part E – Intelligent University Assistant Using n8n](#9-part-e--intelligent-university-assistant-using-n8n)
-10. [Installation and Setup](#10-installation-and-setup)
-11. [How to Run the Project](#11-how-to-run-the-project)
-12. [Testing and Evidence](#12-testing-and-evidence)
-13. [Overall Learning Outcomes](#13-overall-learning-outcomes)
+1. [Laboratory Overview and Objectives](#1-laboratory-overview-and-objectives)
+2. [Technologies and Tools](#2-technologies-and-tools)
+3. [Project Structure](#3-project-structure)
+4. [Part A – Calculator and Multiple-Tool AI Agent](#4-part-a--calculator-and-multiple-tool-ai-agent)
+5. [Part B – AI Agent with Persistent Memory](#5-part-b--ai-agent-with-persistent-memory)
+6. [Part C – RAG-Powered AI Agent](#6-part-c--rag-powered-ai-agent)
+7. [Part D – Google Calendar AI Agent](#7-part-d--google-calendar-ai-agent)
+8. [Part E – Intelligent University Assistant Using n8n](#8-part-e--intelligent-university-assistant-using-n8n)
+9. [Configuration and Installation](#9-configuration-and-installation)
+10. [How to Run](#10-how-to-run)
+11. [Testing, Evidence and Evaluation](#11-testing-evidence-and-evaluation)
+12. [Observations and Limitations](#12-observations-and-limitations)
+13. [Learning Outcomes](#13-learning-outcomes)
 14. [Conclusion](#14-conclusion)
-15. [Security and Repository Notes](#15-security-and-repository-notes)
 
 ---
 
-## 1. Laboratory Overview
+## 1. Laboratory Overview and Objectives
 
-This laboratory focuses on developing AI agents capable of using external tools to perform tasks and interact with their environment.
+The aim of this laboratory was to develop practical AI agents capable of understanding user instructions, selecting appropriate tools, and performing tasks beyond ordinary text generation.
 
-The implementations use a locally hosted Large Language Model (LLM) through Ollama and the LangChain framework. The laboratory explores tool integration, agent execution, memory management, Retrieval-Augmented Generation (RAG), and interaction with external services using Python.
+The work progresses from Python-based tool-using agents to persistent memory, RAG integration, Google Calendar operations, and a multi-service university assistant built with n8n.
 
-The final part extends the practical work into n8n to build an intelligent university assistant that connects an AI Agent with university information retrieval and Google services.
+**Objectives**
 
-## 2. Laboratory Objectives
-
-- Understand how AI agents interact with external tools.
-- Integrate a locally hosted LLM using Ollama.
-- Develop a calculator tool and a multiple-tool AI agent.
-- Implement date and time retrieval, Notepad interaction, file search, file creation, and system information tools.
-- Implement persistent memory using an SQLite database.
+- Develop calculator and multiple-tool agents using LangChain and Ollama.
+- Implement persistent memory using SQLite.
 - Integrate an existing RAG pipeline into an AI agent.
-- Integrate Google Calendar with an AI agent.
-- Implement tools to create calendar events and retrieve today's schedule.
-- Configure Google OAuth authentication.
-- Understand how an AI agent selects and executes tools based on user instructions.
-- Build an AI Agent workflow using n8n and Ollama.
-- Connect the n8n AI Agent to RAG, Google Calendar, Google Sheets, Google Docs, and Gmail.
-- Apply user approval before creating Google Calendar events and before sending email notifications.
+- Connect an agent to Google Calendar using OAuth 2.0.
+- Build an n8n AI Agent connected to RAG and Google services.
+- Automate university-related tasks with appropriate user approval for sensitive actions.
 
-## 3. Technologies and Tools
+## 2. Technologies and Tools
 
-| Technology / Tool | Purpose |
+| Technology | Purpose |
 |---|---|
-| Python | Main programming language for Parts A–D and the RAG API |
-| Ollama | Local LLM hosting |
-| Llama 3.2 (3B) | Language model used by the local agents and n8n workflow |
-| LangChain | Agent and tool integration |
-| LangChain Ollama | Connecting LangChain with Ollama |
+| Python, LangChain | Agent development and tool integration |
+| Ollama – Llama 3.2 (3B) | Locally hosted language model |
 | SQLite | Persistent memory storage |
-| ChromaDB | Vector database used by the RAG pipeline |
-| Sentence Transformers | Document retrieval and reranking support |
-| PyAutoGUI | Desktop automation |
-| PyGetWindow | Windows application interaction |
+| ChromaDB, Sentence Transformers | Existing RAG retrieval and reranking components |
+| PyAutoGUI, PyGetWindow | Windows desktop application interaction |
 | psutil | System information retrieval |
-| Google Calendar API | Calendar event creation and schedule retrieval |
-| Google Sheets | Student record retrieval and updates |
-| Google Docs | Student report generation and document updates |
-| Gmail | Email notifications |
-| Google OAuth 2.0 | Authentication for Google services |
-| Google API Client | Communicating with Google APIs |
-| FastAPI | Exposing the existing RAG pipeline through an API |
-| Uvicorn | Running the FastAPI application |
-| n8n | Visual workflow automation and AI Agent orchestration |
-| Docker | Running n8n in a container |
-| HTTP Request | Connecting n8n to the Lab 05 RAG API |
+| Google Calendar API | Calendar event creation and retrieval |
+| Google Sheets, Google Docs, Gmail | Student record operations, report generation and notifications |
+| Google OAuth 2.0 | Google service authentication |
+| FastAPI, Uvicorn | Exposing the existing RAG pipeline through an API |
+| n8n, Docker | Visual AI workflow automation |
 | Visual Studio Code | Development environment |
 
-## 4. Project Structure
+## 3. Project Structure
 
-The project is organised by laboratory part. Parts A–D contain Python implementations. Part E contains the exported n8n workflow. The RAG implementation and API remain in the separate Lab 05 project and are reused by Parts C and E.
+The project is organised into five practical parts, with separate implementation files and screenshot folders.
 
 ```text
 Lab-06-AI-Agents/
@@ -89,16 +66,12 @@ Lab-06-AI-Agents/
 │   ├── Part-A/
 │   │   ├── calculator_agent.py
 │   │   └── multitool_agent.py
-│   │
 │   ├── Part-B/
 │   │   └── memory_agent.py
-│   │
 │   ├── Part-C/
 │   │   └── rag_agent.py
-│   │
 │   ├── Part-D/
 │   │   └── calendar_agent.py
-│   │
 │   └── Part-E/
 │       └── n8n_workflow.json
 │
@@ -121,592 +94,299 @@ Lab-06-AI-Agents/
 └── .gitignore
 ```
 
-### Related Lab 05 project
+**Important supporting files**
 
-The following files remain in the Lab 05 RAG project. They should not be copied into the Lab 06 folder solely for Part E.
+| File | Description |
+|---|---|
+| `calculator_agent.py` | Implements the calculator agent. |
+| `multitool_agent.py` | Implements the agent with multiple desktop and system tools. |
+| `memory_agent.py` | Implements SQLite memory storage, retrieval and calculation. |
+| `rag_agent.py` | Integrates calculator, memory search and RAG search tools. |
+| `calendar_agent.py` | Implements Google Calendar operations. |
+| `n8n_workflow.json` | Exported workflow configuration for Part E. |
+| `NSBM_Demo_Student_Records_Lab06.xlsx` | Fictional student records used for workflow testing. |
+| `requirements.txt` | Lists the Python dependencies. |
+| `.gitignore` | Excludes local and sensitive files from version control. |
 
-```text
-Lab-05-RAG-Pipeline/
-├── Scripts/
-│   └── rag_pipeline.py
-├── rag_api.py
-├── data/
-└── chroma_db/
-```
-
-**Important:** The actual Lab 05 folder may contain additional files. The structure above shows only the components relevant to the Lab 06 integration.
+**Related Lab 05 dependency:** Parts C and E reuse the existing Corrective RAG implementation and API from `Lab-05-RAG-Pipeline`. The RAG pipeline is not duplicated in this project.
 
 ---
 
-## 5. Part A – Calculator and Multiple-Tool AI Agent
+## 4. Part A – Calculator and Multiple-Tool AI Agent
 
-### 5.1 Introduction
+### Implementation
 
-The first part involved developing a calculator AI agent and extending it into a multiple-tool AI agent using the Llama 3.2 (3B) model and LangChain.
+The first part developed a calculator agent and extended it into a multiple-tool agent using Llama 3.2 (3B), Ollama and LangChain.
 
-The implementations demonstrate how an LLM can identify user requests, select appropriate tools, and execute external operations.
+The multiple-tool agent was equipped with six tools:
 
-### 5.2 Calculator AI Agent
-
-A calculator tool was created and registered with the LLM, allowing the agent to identify mathematical requests and execute calculations.
-
-The implementation also uses PyAutoGUI and PyGetWindow to interact with the Windows Calculator application.
-
-**Implementation file:** `Notebooks/Part-A/calculator_agent.py`
-
-### 5.3 Multiple-Tool AI Agent
-
-The calculator agent was extended by integrating multiple tools, allowing it to perform different tasks based on user instructions.
-
-The following tools were implemented:
-
-| Tool | Functionality |
+| Tool | Function |
 |---|---|
 | Calculator | Performs mathematical calculations using Windows Calculator. |
-| Date and Time | Retrieves the current date and time in Sri Lanka. |
-| Notepad | Opens Windows Notepad and writes user-provided text. |
-| File Search | Searches for files by extension or searches for all files in a directory. |
-| File Creation | Creates text files with user-provided content in a specified directory. |
-| System Information | Retrieves operating system, processor, CPU core, and RAM information. |
+| Date and Time | Retrieves the current Sri Lankan date and time. |
+| Notepad | Opens Notepad and writes user-provided text. |
+| File Search | Searches for files by extension or directory. |
+| File Creation | Creates text files with specified content. |
+| System Information | Retrieves operating system, processor, CPU and RAM information. |
 
-The tools were registered with the LLM using LangChain's tool-binding functionality. An agent execution loop was implemented to process user requests, execute selected tools, and return results.
+LangChain tool binding and an agent execution loop allow the model to select and execute the relevant tool. Duplicate tool-call prevention was also implemented.
 
-A duplicate tool-call prevention mechanism was also included to avoid repeating the same tool action within a single request.
+**Implementation files:** `calculator_agent.py`, `multitool_agent.py`
 
-**Implementation file:** `Notebooks/Part-A/multitool_agent.py`
+### Testing and Evidence
 
-### 5.4 Testing and Results
+The six tools were tested using different user instructions. The evidence demonstrates calculator execution, date and time retrieval, desktop interaction, file operations and system information retrieval.
 
-Each of the six tools was tested using appropriate user instructions. The agent successfully selected and executed the relevant tools.
+**Selected evidence**
 
-| Screenshot | Description |
+| Evidence | Description |
 |---|---|
-| `01_Calculator_Test.png` | Calculator tool execution |
-| `02_Date_Time_Test.png` | Date and time retrieval |
-| `03_Notepad_Test.png` | Opening Notepad and writing text |
-| `04_File_Search_Test.png` | Searching for Python files |
-| `05_File_Creation_Test.png` | Creating a text file |
-| `06_System_Information_Test.png` | Retrieving computer specifications |
+| [Calculator test](Screenshots/Part-A/01_Calculator_Test.png) | Calculator tool execution. |
+| [Notepad test](Screenshots/Part-A/03_Notepad_Test.png) | Opening Notepad and entering text. |
+| [File search test](Screenshots/Part-A/04_File_Search_Test.png) | Searching for files. |
+| [System information test](Screenshots/Part-A/06_System_Information_Test.png) | Retrieving computer specifications. |
 
-**Evidence location:** `Screenshots/Part-A/`
+The remaining Part A screenshots are available in `Screenshots/Part-A/`.
 
-### 5.5 Test File
+**Test file:** `Test Files/Part-A/test.txt` contains the sample text `Hello World`.
 
-A sample text file named `test.txt` was created successfully with the content `Hello World`.
+### Observations
 
-**Test file location:** `Test Files/Part-A/test.txt`
-
-### 5.6 Observations
-
-- The LLM can identify user requests and select appropriate tools.
-- Tool integration allows an AI agent to perform tasks beyond generating text responses.
-- PyAutoGUI enables interaction with desktop applications.
-- File handling tools allow the agent to search for and create files.
-- The duplicate tool-call prevention mechanism helps avoid repeated actions.
-
-### 5.7 Learning Outcomes
-
-Through this activity, I gained practical experience in creating tool-using AI agents, integrating external tools with an LLM, handling user requests, and automating desktop operations using Python.
+The agent demonstrated how an LLM can select external tools based on user instructions. Desktop automation and file operations extended the agent's functionality beyond text-based responses.
 
 ---
 
-## 6. Part B – Building an AI Agent with Memory
+## 5. Part B – AI Agent with Persistent Memory
 
-### 6.1 Introduction
+### Implementation
 
-In this section, the calculator AI agent was extended with a memory mechanism using an SQLite database.
+The calculator agent was extended with persistent memory using SQLite. A database named `memory.db` stores user-provided information in a `memories` table.
 
-The purpose of this implementation is to allow the AI agent to store user-provided information and retrieve previously stored information when required.
+The table contains an identifier, stored information and creation timestamp. Two LangChain tools were implemented:
 
-### 6.2 SQLite Database
+- **Save Memory:** Stores information and checks for duplicate records.
+- **Search Memory:** Retrieves relevant stored information using keywords.
 
-An SQLite database named `memory.db` was created to provide persistent storage for the agent.
-
-A table named `memories` was created with the following fields:
-
-| Field | Description |
-|---|---|
-| id | Unique identifier for each memory record |
-| information | Stores the information provided by the user |
-| created_at | Stores the date and time when the information was saved |
-
-The database is initialized automatically when the memory agent starts.
-
-### 6.3 Memory Tools
-
-Two memory tools were implemented using LangChain.
-
-**Save Memory Tool**
-
-The `save_memory` tool stores user-provided information in the SQLite database. It also checks for existing identical records to prevent duplicate entries.
-
-**Search Memory Tool**
-
-The `search_memory` tool searches the database using relevant keywords and retrieves matching stored information.
-
-### 6.4 Calculator Integration
-
-The calculator tool was integrated into the memory-enabled agent, allowing it to perform mathematical calculations alongside memory-related tasks.
-
-A safe mathematical expression evaluator was implemented using Python's Abstract Syntax Tree (AST) module to restrict supported mathematical operations.
-
-### 6.5 Agent Execution
-
-The Llama 3.2 (3B) model was connected to the calculator, save memory, and search memory tools using LangChain.
-
-A system prompt was defined to guide the agent on when to save information, retrieve stored memories, and perform calculations.
-
-An agent execution loop was implemented to process user requests and execute the selected tools.
+The calculator was also integrated using a restricted mathematical expression evaluator based on Python's Abstract Syntax Tree (AST) module.
 
 **Implementation file:** `Notebooks/Part-B/memory_agent.py`
 
-**Database:** The SQLite database is generated automatically when the memory agent runs. The local database used during testing is excluded from the public repository because it may contain personal information.
+### Configuration and Testing
 
-### 6.6 Testing and Results
+The database is initialised automatically when the agent runs. The agent was tested for saving information, retrieving previously stored memories and performing calculations.
 
-The memory-enabled agent was tested to verify its ability to save information, retrieve stored information, and perform mathematical calculations.
-
-| Screenshot | Description |
+| Evidence | Description |
 |---|---|
-| `01_Save_Memory_Test.png` | Saving user information |
-| `02_Retrieve_Memory_Test.png` | Retrieving previously stored information |
-| `03_Memory_Agent_Calculator_Test.png` | Performing calculations using the memory agent |
-| `04_SQLite_Database_Verification.png` | Verifying stored records in SQLite |
+| [Save memory](Screenshots/Part-B/01_Save_Memory_Test.png) | Demonstrates saving user information. |
+| [Retrieve memory](Screenshots/Part-B/02_Retrieve_Memory_Test.png) | Demonstrates retrieving stored information. |
+| [SQLite verification](Screenshots/Part-B/04_SQLite_Database_Verification.png) | Verifies records in the SQLite database. |
 
-**Evidence location:** `Screenshots/Part-B/`
+The calculator integration is also demonstrated in `03_Memory_Agent_Calculator_Test.png`.
 
-### 6.7 Observations
+### Observations
 
-- SQLite provides persistent storage for user information.
-- The agent can retrieve previously saved information using relevant keywords.
-- The system prompt guides the agent in selecting the appropriate tools.
-- Duplicate checking helps prevent identical records from being stored repeatedly.
-- Integrating memory and calculation tools expands the agent's capabilities.
-
-### 6.8 Learning Outcomes
-
-Through this activity, I gained practical experience in implementing persistent memory for an AI agent, working with SQLite databases, creating memory storage and retrieval tools, and integrating multiple tools with a locally hosted LLM.
+SQLite provides persistent storage across agent sessions. Combining memory retrieval with calculation allows the agent to handle different requests while reusing previously stored information.
 
 ---
 
-## 7. Part C – Building a RAG-Powered AI Agent
+## 6. Part C – RAG-Powered AI Agent
 
-### 7.1 Introduction
+### Implementation
 
-This section focuses on developing a RAG-powered AI agent by integrating three tools: a calculator, a memory search tool, and a RAG search tool.
+This part integrates three tools into a single AI agent:
 
-The implementation uses the Llama 3.2 (3B) model through Ollama and the LangChain framework. The agent selects the appropriate tool based on the user's request.
+1. **Calculator:** Performs mathematical calculations.
+2. **Memory Search:** Retrieves previously stored information from Part B.
+3. **RAG Search:** Retrieves university-related information from the existing Lab 05 Corrective RAG pipeline.
 
-The existing Corrective RAG pipeline developed in Labsheet 05 is reused to retrieve information from university documents.
+The RAG tool reuses the `ask_university()` function from `Lab-05-RAG-Pipeline/Scripts/rag_pipeline.py`, avoiding the need to build a separate retrieval pipeline.
 
-### 7.2 AI Agent Tools
-
-Three tools were implemented and registered with the LLM.
-
-| Tool | Functionality |
-|---|---|
-| Calculator | Performs mathematical calculations and interacts with the Windows Calculator application. |
-| Memory Search | Retrieves previously stored user information from the SQLite database created in Part B. |
-| RAG Search | Retrieves relevant information from university documents using the existing Lab 05 Corrective RAG pipeline. |
-
-### 7.3 Memory Search Tool
-
-The memory search tool connects to the existing SQLite database from Part B.
-
-It extracts relevant keywords from the user's query and searches the stored information to retrieve matching records.
-
-A fallback mechanism was also included to retrieve recent memory records when the query does not contain useful search keywords.
-
-**Database location:** `Notebooks/Part-B/memory.db`
-
-### 7.4 RAG Search Tool
-
-The RAG search tool reuses the `ask_university()` function from the Lab 05 Corrective RAG implementation.
-
-Instead of creating a separate RAG pipeline, the existing implementation is imported and integrated into the Part C agent.
-
-The tool retrieves relevant information from the university knowledge base and returns the generated answer together with available source document names and page numbers.
-
-This allows the agent to answer questions about university modules, practical assignments, and assessment requirements using the provided university documents.
-
-**Reused implementation:** `Lab-05-RAG-Pipeline/Scripts/rag_pipeline.py`
-
-### 7.5 Calculator Tool
-
-The calculator tool uses a safe mathematical expression evaluator implemented with Python's AST module.
-
-The expression is validated and evaluated using a restricted set of mathematical operators. PyAutoGUI and PyGetWindow are used to interact with the Windows Calculator application.
-
-### 7.6 Agent Execution
-
-The Llama 3.2 (3B) model was connected to all three tools using LangChain's tool-binding functionality.
-
-A system prompt was defined to guide the agent in selecting the appropriate tool:
-
-- Calculator for mathematical requests.
-- Memory Search for previously stored user information.
-- RAG Search for university-related questions.
-
-An agent execution loop was implemented to process user requests, execute the selected tools, and return their results.
-
-The implementation also includes instructions to use retrieved memory and university information without inventing unsupported details.
+Retrieved responses can include source document names and page numbers, helping identify the supporting university documents.
 
 **Implementation file:** `Notebooks/Part-C/rag_agent.py`
 
-### 7.7 Testing and Results
+### Testing and Evidence
 
-The agent was tested to verify the functionality of all three tools.
-
-| Screenshot | Description |
+| Evidence | Description |
 |---|---|
-| `01_rag_search_test.png` | Retrieving university information using the RAG search tool |
-| `02_Calculator_Test.png` | Performing mathematical calculations |
-| `03_Memory_Search_Test.png` | Retrieving previously stored user information |
+| [RAG search test](Screenshots/Part-C/01_rag_search_test.png) | Demonstrates university information retrieval. |
+| [Memory search test](Screenshots/Part-C/03_Memory_Search_Test.png) | Demonstrates retrieval of stored information. |
 
-**Evidence location:** `Screenshots/Part-C/`
+The calculator test is available as `02_Calculator_Test.png` in the same folder.
 
-### 7.8 Observations
+### Observations
 
-- The agent can select different tools based on user instructions.
-- The calculator tool performs mathematical calculations.
-- The memory search tool retrieves information from the existing SQLite database.
-- The RAG search tool retrieves university information using the Lab 05 Corrective RAG pipeline.
-- Reusing the existing RAG implementation avoids duplicating the retrieval pipeline.
-- Including source document names and page numbers helps identify the evidence used to generate university-related answers.
-
-### 7.9 Learning Outcomes
-
-Through this activity, I gained practical experience in integrating multiple tools into a single AI agent, reusing an existing RAG pipeline, retrieving stored information from SQLite, and developing an agent capable of handling different types of user requests.
+The agent selects between calculation, memory retrieval and document-based information retrieval. Reusing the Lab 05 pipeline provides access to the existing university knowledge base and its source information.
 
 ---
 
-## 8. Part D – Building a Google Calendar AI Agent
+## 7. Part D – Google Calendar AI Agent
 
-### 8.1 Introduction
+### Implementation
 
-This section extends the tool-using AI agent by integrating Google Calendar functionality.
+This part integrates Google Calendar with the Llama 3.2 (3B) agent using LangChain and the Google Calendar API.
 
-The agent uses the Llama 3.2 (3B) model through Ollama and the LangChain framework. Google Calendar API is used to interact with the user's primary Google Calendar.
+Google OAuth 2.0 authentication was configured through a Desktop OAuth client. Two tools were implemented:
 
-Two tools were implemented to allow the agent to create new calendar events and retrieve the user's schedule for the current day.
-
-### 8.2 Google Calendar API and Authentication
-
-The Google Calendar API was enabled through Google Cloud Console.
-
-Google OAuth 2.0 authentication was configured using a Desktop OAuth client. The Google account was authorised to allow the application to access the primary calendar.
-
-An API key was also created through Google Cloud Console as part of the API configuration.
-
-The application uses OAuth credentials to authenticate calendar operations. The credentials and generated access token are stored locally.
-
-**Local authentication files:**
-- `credentials.json`
-- `token.json`
-
-These files are excluded from version control to protect sensitive authentication information.
-
-### 8.3 Google Calendar Tools
-
-Two tools were implemented using LangChain and the Google Calendar API.
-
-| Tool | Functionality |
+| Tool | Function |
 |---|---|
-| Create Calendar Event (`create_calendar_event`) | Creates a new Google Calendar event using the event title, start date and time, end date and time, and an optional description. |
-| Check Today's Schedule (`check_today_schedule`) | Retrieves events scheduled for the current day from the user's primary Google Calendar. |
+| `create_calendar_event` | Creates an event using its title, start and end times, and optional description. |
+| `check_today_schedule` | Retrieves events scheduled for the current day. |
 
-Both tools use the `Asia/Colombo` time zone for calendar operations.
-
-### 8.4 Create Calendar Event Tool
-
-The `create_calendar_event` tool allows the agent to create new events in Google Calendar.
-
-It accepts the following information:
-
-- Event title
-- Start date and time
-- End date and time
-- Optional event description
-
-The tool validates the event time to ensure that the end time is after the start time. It then sends the event details to Google Calendar API and returns the creation result and event link.
-
-### 8.5 Check Today's Schedule Tool
-
-The `check_today_schedule` tool retrieves events from the user's primary Google Calendar.
-
-It calculates the beginning and end of the current day using the Sri Lankan time zone and retrieves events within that period.
-
-The tool returns the event titles, start times, and end times. If no events are scheduled, it returns an appropriate message.
-
-### 8.6 Agent Execution
-
-The Llama 3.2 (3B) model was connected to both Google Calendar tools using LangChain's tool-binding functionality.
-
-A system prompt was defined to guide the agent in selecting the appropriate tool:
-
-- Create Calendar Event for requests to add a new event.
-- Check Today's Schedule for requests to view today's calendar.
-
-An agent execution loop was implemented to process user requests, execute the selected tools, and return their results.
-
-The system instructions also ensure that the agent does not claim an event was created unless the calendar tool confirms successful creation.
+The implementation uses the `Asia/Colombo` time zone. Event validation checks that the end time is later than the start time.
 
 **Implementation file:** `Notebooks/Part-D/calendar_agent.py`
 
-### 8.7 Testing and Results
+### Authentication Configuration
 
-The Google Calendar agent was tested to verify authentication, schedule retrieval, and event creation.
+The local authentication files are:
 
-| Screenshot | Description |
+- `credentials.json` – OAuth client credentials.
+- `token.json` – Generated authentication token.
+
+These files must remain local and must not be committed to GitHub.
+
+### Testing and Evidence
+
+| Evidence | Description |
 |---|---|
-| `01_Today_Schedule_Test.png` | Retrieving today's Google Calendar schedule |
-| `02_Create_Event_Test.png` | Creating a new Google Calendar event |
-| `03_Event_Description_Verification.png` | Verifying the created event details, where available |
+| [Today's schedule](Screenshots/Part-D/01_Today_Schedule_Test.png) | Retrieves the current day's calendar events. |
+| [Create event](Screenshots/Part-D/02_Create_Event_Test.png) | Demonstrates calendar event creation. |
+| [Event verification](Screenshots/Part-D/03_Event_Description_Verification.png) | Verifies the created event details in Google Calendar. |
 
-The created event was also verified directly in Google Calendar.
+### Observations
 
-**Evidence location:** `Screenshots/Part-D/`
-
-### 8.8 Observations
-
-- Google OAuth 2.0 provides authorised access to the user's Google Calendar.
-- The agent can select the appropriate calendar tool based on the user's request.
-- The schedule retrieval tool displays events for the current day.
-- The event creation tool successfully adds new events to Google Calendar.
-- Using the `Asia/Colombo` time zone supports correct local date and time handling.
-- Integrating external APIs allows an AI agent to perform tasks beyond local Python operations.
-
-### 8.9 Learning Outcomes
-
-Through this activity, I gained practical experience in integrating Google Calendar API with an AI agent, configuring Google OAuth authentication, creating calendar event tools, retrieving schedule information, and connecting an LLM with an external service.
+The agent successfully connects natural-language requests with calendar operations. OAuth authentication provides authorised access, while local time-zone handling supports Sri Lankan calendar scheduling.
 
 ---
 
-## 9. Part E – Building an Intelligent University Assistant Using n8n
+## 8. Part E – Intelligent University Assistant Using n8n
 
-### 9.1 Introduction
+### Implementation
 
-The final part focuses on building an intelligent university assistant using n8n, Ollama, and Google services.
+The final practical part develops a university assistant using n8n, Docker, Ollama and Google services. The n8n AI Agent receives requests through its chat interface and selects connected tools according to the user's intent.
 
-The workflow uses an AI Agent connected to a locally hosted Llama 3.2 (3B) model through Ollama. The agent receives requests through the n8n chat interface, interprets the user's intent, and selects the appropriate connected tools.
+The workflow uses the locally hosted Llama 3.2 (3B) model and includes conversational memory.
 
-The assistant integrates the existing Lab 05 RAG pipeline, Google Calendar, Google Sheets, Google Docs, and Gmail to support university-related information retrieval and workflow automation.
+### Workflow Components and Integrations
 
-Unlike Parts A–D, the main implementation in this part is an n8n workflow rather than a standalone Python notebook.
-
-### 9.2 Workflow Architecture
-
-The workflow includes the following components:
-
-| Component | Functionality |
+| Component | Implementation |
 |---|---|
-| Chat Trigger | Receives requests through the n8n chat interface. |
-| AI Agent | Understands user requests and selects the appropriate tools. |
-| Ollama Chat Model | Provides the local LLM using Llama 3.2 (3B). |
-| Simple Memory | Maintains conversational context within the configured session. |
-| HTTP Request Tool | Connects the AI Agent to the Lab 05 RAG API. |
-| Google Calendar – Get Many Events | Retrieves calendar events. |
-| Google Calendar – Create Event | Creates events after explicit user approval through the configured review step. |
-| Google Sheets – Get Row(s) | Retrieves student records from the Students sheet. |
-| Google Sheets – Update Row | Updates a student record using `Student_ID` as the matching column. |
-| Google Docs | Inserts the generated student report into the configured document. |
-| Gmail | Sends email notifications through the connected Gmail account. |
+| AI Agent and Ollama | Interprets requests using the local LLM. |
+| Simple Memory | Maintains conversational context. |
+| HTTP Request | Connects to the Lab 05 RAG API. |
+| Google Calendar | Retrieves events and creates events after user approval. |
+| Google Sheets | Retrieves and updates student records. |
+| Google Docs | Generates and inserts student reports. |
+| Gmail | Sends email notifications. |
 
-### 9.3 n8n and Ollama Configuration
+### Configuration
 
-n8n was run locally using Docker. Ollama was used to provide the local language model.
+**Local services**
 
-The n8n workflow connects to the Ollama service using the Docker host address.
-
-**Ollama model:** `llama3.2:3b`
-
-**Ollama Base URL used by the n8n container:**
+- n8n runs through Docker.
+- Ollama provides `llama3.2:3b`.
+- The n8n container connects to the local Ollama service using:
 
 ```text
 http://host.docker.internal:11434
 ```
 
-The workflow was published in n8n after configuration.
+**RAG API integration**
 
-### 9.4 RAG Integration
-
-The existing Corrective RAG pipeline developed in Lab 05 was reused rather than duplicated.
-
-A FastAPI application exposes the RAG functionality through the `rag_api.py` endpoint. The n8n AI Agent calls the API through an HTTP Request tool.
-
-The API endpoint used by the n8n container is:
+The existing Lab 05 RAG API is accessed through:
 
 ```text
 http://host.docker.internal:8000/ask
 ```
 
-The HTTP Request tool sends the user's university-related question to the RAG API. The assistant uses the retrieved response as the evidence for answering questions about university information, academic documents, modules, assignments, and practical requirements.
+The API must be running for university document retrieval to work through n8n.
 
-**Reused Lab 05 files:**
-- `Lab-05-RAG-Pipeline/rag_api.py`
-- `Lab-05-RAG-Pipeline/Scripts/rag_pipeline.py`
+**Google Sheets**
 
-The RAG API must be running for this integration to work.
+The workflow uses a `Students` worksheet containing fictional demonstration records with the fields `Student_ID`, `Student_Name`, `Email`, `Course` and `Status`.
 
-### 9.5 Google Calendar Integration
+The configured operations retrieve rows and update a record using `Student_ID` as the matching column.
 
-Google Calendar tools were connected to the AI Agent.
+**Google Docs**
 
-The workflow supports:
-
-- Retrieving calendar events.
-- Creating a new calendar event after collecting the required event details.
-- Showing the event details to the user and requesting approval before creation.
-
-A Chat Human Review step was configured so that the event creation operation requires explicit user approval.
-
-The workflow uses the Sri Lankan time zone (`Asia/Colombo`) when interpreting dates and times.
-
-### 9.6 Google Sheets Integration
-
-A Google Sheets document containing fictional demonstration student records was connected to the AI Agent.
-
-The `Students` worksheet contains the student record fields:
-
-- `Student_ID`
-- `Student_Name`
-- `Email`
-- `Course`
-- `Status`
-
-Two Google Sheets operations were configured:
-
-**Get Row(s)**
-
-Retrieves student records from the configured Google Sheets document and `Students` worksheet.
-
-**Update Row**
-
-Updates a selected student record by matching the `Student_ID` column. The test operation updated the status of a selected demonstration student record.
-
-The demonstration dataset is also included in the project under:
-
-`Datasets/NSBM_Demo_Student_Records_Lab06.xlsx`
-
-The dataset contains fictional student information created for practical testing.
-
-### 9.7 Google Docs Report Generation
-
-The Google Docs tool was configured to insert a generated student records report into an existing document.
-
-**Configured document title:**
+The assistant generates a student records report containing the total record count, status counts and student details. The generated content is inserted into the configured document:
 
 `NSBM University Student Records and Academic Information Report`
 
-The assistant retrieves the student records from Google Sheets, analyses the returned records, calculates the total number of students and status counts, and prepares the report content.
+**Gmail**
 
-The report is designed to include:
+The Gmail integration sends a report notification, including a summary and document link when available. The configured workflow includes a confirmation step before sending.
 
-- Report title.
-- Total number of student records.
-- Counts for Active, On Leave, and Completed statuses.
-- Student ID, student name, course, email, and status for each returned record.
+**Calendar approval**
 
-The workflow uses the Google Docs tool to insert the generated report into the configured document.
+A human-review step requires explicit user approval before the calendar event creation operation proceeds.
 
-### 9.8 Gmail Notification
+### Testing and Evidence
 
-The Gmail tool was connected to the AI Agent using the configured Google account.
+The workflow was tested through the n8n chat interface. The following selected screenshots demonstrate the key integrations:
 
-The workflow can send an email notification after the report generation process. The notification includes a report summary and the Google Docs document link when available.
-
-The workflow instructions require the assistant to confirm the recipient, subject, and message before sending an email.
-
-A test email was sent successfully to verify the Gmail integration.
-
-### 9.9 Testing and Results
-
-The n8n workflow was tested through its chat interface. The following integrations were tested:
-
-| Test | Description |
+| Evidence | Description |
 |---|---|
-| Calendar Approval Test | Verified calendar event creation after explicit approval. |
-| RAG API Integration Test | Verified retrieval of university information through the Lab 05 RAG API. |
-| Google Sheets Read Test | Retrieved student records from the configured Students worksheet. |
-| Google Sheets Update Test | Updated a student record using `Student_ID` as the matching column. |
-| Google Docs Report Test | Inserted the generated student records report into the existing Google Docs document. |
-| Gmail Test | Sent a test email using the connected Gmail account. |
-| End-to-End Test | Tested the report workflow using Google Sheets, Google Docs, and Gmail. |
+| [AI Agent calendar approval](Screenshots/Part-E/01_AI_Agent_Calendar_Approval_Success.png) | Demonstrates the approval-based calendar workflow. |
+| [RAG API integration](Screenshots/Part-E/03_RAG_API_Integration_Success.png) | Shows the connection to the existing RAG API. |
+| [Google Sheets read](Screenshots/Part-E/05_Google_Sheets_Read_Success.png) | Demonstrates student record retrieval. |
+| [Google Sheets update](Screenshots/Part-E/07_Google_Sheets_Update_Success.png) | Demonstrates updating a student record. |
+| [Google Docs report](Screenshots/Part-E/11_Google_Docs_Report_Generation_Success.png) | Shows the generated report in Google Docs. |
+| [Gmail integration](Screenshots/Part-E/13_Gmail_Integration_Success.png) | Demonstrates successful email integration. |
 
-**Evidence location:** `Screenshots/Part-E/`
+Additional evidence, including Google Calendar verification, student record testing and report creation, is available in `Screenshots/Part-E/`.
 
-### 9.10 Observations
+### Observations
 
-- n8n provides a visual environment for building and managing automated AI workflows.
-- Ollama allows the workflow to use a locally hosted LLM.
-- The AI Agent can select connected tools based on the user's request.
-- The existing Lab 05 RAG pipeline can be reused through an API endpoint.
-- Google Calendar integration supports schedule retrieval and approval-based event creation.
-- Google Sheets enables student record retrieval and updates.
-- Google Docs supports automated report insertion.
-- Gmail supports email notifications.
-- Combining these services allows the assistant to perform multi-step university-related tasks.
-
-### 9.11 Learning Outcomes
-
-Through this activity, I gained practical experience in building an AI Agent workflow using n8n, connecting a locally hosted LLM, integrating an existing RAG API, configuring Google service integrations, implementing approval-based actions, and automating student record and report workflows.
-
-**Workflow export:** `Notebooks/Part-E/n8n_workflow.json`
+The workflow combines several independent services into one AI-assisted process. n8n handles orchestration, while the local LLM interprets requests and selects tools. Approval steps provide an additional safeguard for actions such as creating calendar events and sending notifications.
 
 ---
 
-## 10. Installation and Setup
+## 9. Configuration and Installation
 
-### 10.1 Prerequisites
+### Prerequisites
 
-- Python installed on Windows.
-- Ollama installed and running.
-- Llama 3.2 (3B) model downloaded.
-- Required Python packages installed.
-- Lab 05 RAG project available for Parts C and E.
-- Docker Desktop installed and running.
-- n8n Docker container configured.
-- Google API and OAuth authentication configured for the Google services used in the practical.
-- An n8n workflow export available for Part E.
+- Python and Visual Studio Code.
+- Ollama with the `llama3.2:3b` model.
+- Required Python dependencies.
+- Lab 05 RAG project for Parts C and E.
+- Docker Desktop and n8n.
+- Google API access and OAuth configuration for the required services.
 
-### 10.2 Install Python Dependencies
+### Install Python Dependencies
 
-Navigate to the Lab 06 project directory, activate the virtual environment, and install the required packages:
+From the Lab 06 project directory:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 10.3 Ollama Setup
+### Configure Ollama
 
-Ensure that Ollama is installed and running.
-
-Check that the required model is available:
+Check the installed models:
 
 ```bash
 ollama list
 ```
 
-If the model has not been downloaded, run:
+Download the model if it is not already available:
 
 ```bash
 ollama pull llama3.2:3b
 ```
 
-### 10.4 Google Calendar Authentication for Part D
+### Configure Google Calendar for Part D
 
-For the standalone Python implementation in Part D:
+1. Enable Google Calendar API in Google Cloud Console.
+2. Configure a Desktop OAuth client.
+3. Download the OAuth credentials.
+4. Save the file as `credentials.json` in the Lab 06 project root.
+5. Run the calendar agent and complete the account authorisation process.
 
-1. Enable the Google Calendar API in Google Cloud Console.
-2. Configure Google OAuth authentication.
-3. Create a Desktop OAuth client.
-4. Download the OAuth client credentials file.
-5. Place the downloaded file in the Lab 06 project root and name it `credentials.json`.
-6. Run the calendar agent and complete the Google account authorisation process.
+The application generates `token.json` after authorisation. Both files must remain excluded from version control.
 
-The application generates `token.json` after successful authorisation. Both authentication files must remain local and must not be uploaded to GitHub.
-
-### 10.5 Start n8n for Part E
+### Start n8n and the Lab 05 RAG API
 
 Start the existing n8n Docker container:
 
@@ -714,175 +394,109 @@ Start the existing n8n Docker container:
 docker start n8n
 ```
 
-Open the n8n interface:
+Open:
 
 ```text
 http://localhost:5678
 ```
 
-If the n8n container has not been created before, create it using the Docker command configured for the practical. Do not create a second container with the same name if the existing `n8n` container is already available.
-
-### 10.6 Start the Lab 05 RAG API for Part E
-
-The RAG API is part of the Lab 05 project and must be started from that project's root directory.
-
-Activate the Lab 05 virtual environment:
-
-```powershell
-.\rag_env\Scripts\Activate.ps1
-```
-
-Start the API:
+Start the RAG API from the Lab 05 project directory, using its configured Python environment:
 
 ```bash
 python -m uvicorn rag_api:app --host 0.0.0.0 --port 8000
 ```
 
-The API documentation can be checked at:
+API documentation:
 
 ```text
 http://localhost:8000/docs
 ```
 
-The n8n Docker container accesses the API through:
-
-```text
-http://host.docker.internal:8000/ask
-```
-
-Keep the API terminal running while testing RAG functionality in n8n.
+Keep the API running while testing RAG functionality in n8n.
 
 ---
 
-## 11. How to Run the Project
+## 10. How to Run
 
-All Python commands below should be executed from the `Lab-06-AI-Agents` project directory after activating the Lab 06 virtual environment.
+Run the Python scripts from the `Lab-06-AI-Agents` project root after activating the appropriate Python environment.
 
-### 11.1 Run Part A
-
-**Calculator Agent**
-
-```bash
-python .\Notebooks\Part-A\calculator_agent.py
-```
-
-**Multiple-Tool Agent**
-
-```bash
-python .\Notebooks\Part-A\multitool_agent.py
-```
-
-### 11.2 Run Part B
-
-**Memory-Enabled Agent**
-
-```bash
-python .\Notebooks\Part-B\memory_agent.py
-```
-
-### 11.3 Run Part C
-
-Ensure that the Lab 05 project and its required dependencies are available.
-
-**RAG-Powered AI Agent**
-
-```bash
-python .\Notebooks\Part-C\rag_agent.py
-```
-
-The agent can then be tested using mathematical questions, requests about previously stored information, and questions about university documents.
-
-### 11.4 Run Part D
-
-Ensure that Google OAuth authentication has been configured and that `credentials.json` is available locally in the Lab 06 project root.
-
-**Google Calendar Agent**
-
-```bash
-python .\Notebooks\Part-D\calendar_agent.py
-```
-
-The agent can then be tested with requests to create calendar events and check today's schedule.
-
-### 11.5 Run Part E
-
-Part E is executed through n8n rather than a Python script.
-
-1. Start Ollama.
-2. Start the n8n Docker container.
-3. Start the Lab 05 RAG API when RAG functionality is required.
-4. Open `http://localhost:5678`.
-5. Open the Part E workflow in n8n.
-6. If importing the workflow into another n8n instance, use the exported `Notebooks/Part-E/n8n_workflow.json` file.
-7. Configure the required credentials in the target n8n instance.
-8. Open the n8n chat interface and submit a request.
-
-**Workflow export:** `Notebooks/Part-E/n8n_workflow.json`
-
-**Note:** The workflow JSON stores workflow configuration, but it does not replace the required Google account authentication. Credentials must be configured separately in n8n.
-
----
-
-## 12. Testing and Evidence
-
-Screenshots for each part are stored in the corresponding subfolder under `Screenshots/`.
-
-| Part | Evidence |
+| Part | Command |
 |---|---|
-| Part A | Calculator, date and time, Notepad, file search, file creation, and system information tests |
-| Part B | Save memory, retrieve memory, calculator, and SQLite verification tests |
-| Part C | RAG search, calculator, and memory search tests |
-| Part D | Today's schedule, event creation, and event verification tests |
-| Part E | Calendar approval, RAG API, Google Sheets read and update, Google Docs report, Gmail, and end-to-end workflow tests |
+| A – Calculator | `python .\Notebooks\Part-A\calculator_agent.py` |
+| A – Multiple tools | `python .\Notebooks\Part-A\multitool_agent.py` |
+| B – Memory agent | `python .\Notebooks\Part-B\memory_agent.py` |
+| C – RAG agent | `python .\Notebooks\Part-C\rag_agent.py` |
+| D – Calendar agent | `python .\Notebooks\Part-D\calendar_agent.py` |
 
-Before submission, confirm that each screenshot referenced in this README exists in the repository.
+**Part E – n8n workflow**
+
+1. Start Ollama and the n8n Docker container.
+2. Start the Lab 05 RAG API when RAG functionality is required.
+3. Open `http://localhost:5678`.
+4. Open or import `Notebooks/Part-E/n8n_workflow.json`.
+5. Configure the required Google credentials in n8n.
+6. Open the chat interface and submit a request.
+
+The workflow JSON contains the workflow configuration; Google account credentials must be configured separately in the target n8n instance.
 
 ---
 
-## 13. Overall Learning Outcomes
+## 11. Testing, Evidence and Evaluation
 
-Through this laboratory, I gained practical experience in:
+Each practical part was tested independently to verify its main functionality.
 
-- Developing tool-using AI agents with Python and LangChain.
-- Connecting a locally hosted LLM using Ollama.
-- Implementing calculator and multiple-tool agents.
-- Creating persistent memory using SQLite.
-- Integrating an existing RAG pipeline into an AI agent.
-- Connecting AI agents to Google Calendar using OAuth authentication.
-- Building visual AI Agent workflows using n8n.
-- Connecting an AI Agent to Google Sheets, Google Docs, and Gmail.
-- Using APIs to connect independent applications and services.
-- Implementing approval-based actions for calendar event creation.
-- Automating multi-step tasks using an AI Agent.
+| Part | Main evaluation focus |
+|---|---|
+| A | Tool selection, calculation, desktop interaction and file operations. |
+| B | Memory storage, retrieval, duplicate checking and SQLite persistence. |
+| C | Calculator, memory search and university document retrieval. |
+| D | OAuth authentication, schedule retrieval and calendar event creation. |
+| E | RAG API, calendar approval, Google Sheets operations, report generation and Gmail integration. |
+
+The screenshots provide practical evidence of the implemented operations. The README includes selected screenshots that demonstrate important functionality, while the complete screenshot collections remain in their respective folders.
+
+**Evaluation note:** The evidence demonstrates functional tests of the implemented tools and integrations. It should not be interpreted as a formal quantitative accuracy or performance benchmark.
+
+---
+
+## 12. Observations and Limitations
+
+- Tool-using agents can perform external operations rather than only generate text.
+- Persistent memory enables information to be reused across interactions.
+- RAG integration supports university-related answers using an existing document knowledge base.
+- Google APIs allow agents to interact with external services through authorised access.
+- n8n simplifies the orchestration of multi-step workflows involving different applications.
+- Local model execution depends on the availability of Ollama and the configured model.
+- Google integrations require valid credentials, permissions and active connections.
+- The Lab 05 RAG API must be running for the relevant integrations in Parts C and E.
+- Tool execution and generated responses still require verification, particularly when handling student records or external actions.
+
+**Possible improvements:** Expand the test cases, strengthen input validation and error handling, improve the evaluation of tool selection, and introduce more detailed logging for workflow failures.
+
+---
+
+## 13. Learning Outcomes
+
+This laboratory strengthened my practical understanding of tool-using AI agents, LangChain, local LLM integration and persistent memory. It also provided experience in reusing RAG systems, connecting external APIs, configuring OAuth authentication and developing automated workflows using n8n.
+
+I gained further experience in integrating Google Calendar, Sheets, Docs and Gmail, as well as applying human approval to selected actions and testing multi-step AI workflows.
+
+---
 
 ## 14. Conclusion
 
-This laboratory demonstrated how AI agents can be developed to perform tasks beyond text generation by selecting and executing external tools.
+This laboratory demonstrated how AI agents can combine language models with tools, memory, retrieval systems and external services to perform practical tasks.
 
-The practical implementations covered calculator operations, multiple-tool execution, persistent memory, RAG-based information retrieval, Google Calendar integration, and workflow automation using n8n.
-
-The final university assistant combines a locally hosted LLM with retrieval, memory, and Google services to support university-related information retrieval, student record management, report generation, calendar operations, and email notifications.
+The five parts progressed from basic calculator and multiple-tool agents to persistent memory, RAG integration, Google Calendar operations and a university assistant built using n8n. Overall, the practical work provided experience in developing connected AI systems that can retrieve information, interact with applications and automate university-related workflows.
 
 ---
 
-## 15. Security and Repository Notes
+## Security and Repository Notes
 
-The following information must not be committed to a public GitHub repository:
+Sensitive information must not be committed to a public repository. This includes Google OAuth credentials, access tokens, API keys, passwords and private student information.
 
-- Google OAuth client secrets.
-- OAuth access and refresh tokens.
-- API keys.
-- Passwords.
-- Private student information.
-- Other confidential account or connection details.
-
-Keep local authentication files such as `credentials.json` and `token.json` excluded through `.gitignore`.
-
-Before committing the n8n workflow export:
-
-1. Inspect `n8n_workflow.json`.
-2. Remove any embedded credentials, tokens, API keys, or personal information.
-3. Confirm that the exported workflow does not expose private connection details.
-4. Remember that importing the workflow into another n8n instance may require setting up credentials again.
-
-The student dataset included in this project is a fictional demonstration dataset created for practical testing. Do not replace it with real student records in a public repository.
+- Keep `credentials.json` and `token.json` excluded through `.gitignore`.
+- Inspect `n8n_workflow.json` before committing to ensure it does not expose credentials or personal information.
+- Configure Google credentials separately when importing the workflow into another n8n instance.
+- Use only the fictional demonstration dataset included for practical testing; do not publish real student records.
+- Keep generated local databases containing personal information out of the public repository.
