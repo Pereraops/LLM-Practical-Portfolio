@@ -1,57 +1,54 @@
-﻿# Experimental Analysis – Lab 05
+﻿# Lab 05 – Experimental Analysis
 
-## 1. Overall Comparison
+## 1. Experimental Overview
 
-The Basic RAG and Corrective RAG systems were evaluated using six test questions (T01–T06).
+Basic RAG and Corrective RAG were evaluated using six university-related test questions (T01–T06). The experiment examined answer correctness, evidence verification, retry retrieval and the system's ability to abstain when sufficient information was unavailable.
 
-| Metric | Basic RAG | Corrective RAG |
+## 2. Overall Performance Comparison
+
+| Evaluation Metric | Basic RAG | Corrective RAG |
 |---|---:|---:|
 | Correct answers | 2 | 1 |
 | Correct abstentions | 1 | 1 |
 | Mostly correct answers | 0 | 1 |
 | Partially correct answers | 3 | 3 |
-| Strict accuracy | 50% | 33.3% |
+| **Strict accuracy** | **50%** | **33.3%** |
 
-Strict accuracy counts fully correct answers and correct abstentions as successful outcomes. Mostly correct and partially correct answers are not counted as fully successful.
+Strict accuracy counts fully correct answers and correct abstentions as successful outcomes.
 
-The strict accuracy calculations are:
+**Calculations:**
+- Basic RAG: (2 + 1) / 6 × 100 = 50%
+- Corrective RAG: (1 + 1) / 6 × 100 = 33.3%
 
-- **Basic RAG:** (2 correct answers + 1 correct abstention) / 6 × 100 = 50%
-- **Corrective RAG:** (1 correct answer + 1 correct abstention) / 6 × 100 = 33.3%
+## 3. Retry Mechanism Analysis
 
-## 2. Retry Mechanism Analysis
+Two of the six test cases triggered the corrective retrieval retry mechanism.
 
-Out of six test cases, two triggered the corrective retrieval retry mechanism (33.3%).
+| Test Case | Initial Evidence | Retry Evidence | Outcome |
+|---|---|---|---|
+| T02 | INSUFFICIENT | SUFFICIENT | Answer generated |
+| T03 | INSUFFICIENT | INSUFFICIENT | Abstained |
 
-- **T02:** The initial evidence check returned INSUFFICIENT. After query rewriting and retrieval, the second evidence check returned SUFFICIENT, allowing the system to generate an answer.
-- **T03:** Both evidence checks returned INSUFFICIENT. The system correctly abstained because the requested hostel accommodation fee was not available in the retrieved evidence.
+The retry mechanism recovered sufficient evidence in one of two attempts, achieving a 50% retry success rate.
 
-The retry mechanism recovered sufficient evidence in one of the two retry attempts, giving a retry success rate of 50%.
+## 4. Key Findings
 
-
-## 3. Key Findings
-
-- Basic RAG achieved 50% strict accuracy, while Corrective RAG achieved 33.3% on the six-question evaluation dataset.
-- Corrective RAG improved the T06 result from `PARTIALLY_CORRECT` to `MOSTLY_CORRECT` by covering more of the important submission requirements. However, it incorrectly presented GitHub as the only permitted platform.
-- Basic RAG performed better on T05 because Corrective RAG introduced unsupported inferences about implementation technologies.
+- Basic RAG achieved higher strict accuracy than Corrective RAG.
+- Corrective RAG successfully recovered evidence for T02 through query rewriting and retry retrieval.
 - Both systems correctly abstained on T03 when the requested information was unavailable.
-- The evidence checker produced a false-positive `SUFFICIENT` decision for T05, demonstrating that evidence verification is not always reliable.
-- The retry mechanism successfully recovered sufficient evidence for T02 but could not recover evidence for T03.
+- Corrective RAG improved T06 from `PARTIALLY_CORRECT` to `MOSTLY_CORRECT`, but incorrectly presented GitHub as the only permitted platform.
+- Basic RAG performed better on T05 because Corrective RAG introduced unsupported inferences about implementation technologies.
+- The evidence checker produced a false-positive `SUFFICIENT` decision for T05.
 
+## 5. Limitations
 
-## 4. Limitations
+- The evaluation dataset contained only six questions.
+- LLM-based evidence verification could produce incorrect decisions.
+- Retrieval precision and recall were not systematically measured.
+- Response latency and computational costs were not evaluated.
+- The results do not establish a statistically significant performance difference.
+- Evaluation relied on manual assessment and selected reference answers.
 
-- The evaluation used only six questions, which is a small dataset.
-- The results may not represent performance on a larger or more diverse set of university-related questions.
-- The evidence checker relies on an LLM judgement and can incorrectly classify evidence as sufficient.
-- Retrieval precision, retrieval recall, response latency and computational cost were not systematically measured.
-- The experiment does not establish a statistically significant performance difference between the two approaches.
-- The evaluation depends on the selected reference answers and the manual assessment of generated responses.
+## 6. Conclusion
 
-## 5. Conclusion
-
-The experiment demonstrates that Corrective RAG can improve retrieval through query rewriting and retry mechanisms. It successfully recovered sufficient evidence for one test case and correctly abstained when evidence remained insufficient.
-
-However, Corrective RAG did not improve overall strict accuracy compared with Basic RAG in this six-question evaluation. The T05 result also highlights the risk of false-positive evidence verification and unsupported answer generation.
-
-Further evaluation using a larger dataset, stronger evidence verification and measurements of retrieval quality, response latency and computational cost would be required to determine the overall effectiveness of the proposed approach.
+Corrective RAG demonstrated useful evidence-recovery and abstention capabilities. However, it did not improve overall strict accuracy compared with Basic RAG in this experiment. The results highlight the importance of reliable evidence verification, larger evaluation datasets and systematic performance measurements.

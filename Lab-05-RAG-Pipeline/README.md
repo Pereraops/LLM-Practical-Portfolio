@@ -1,109 +1,143 @@
+# PUSL3205 – Lab 05: Corrective and Evidence-Verified RAG Pipeline
 
-# Lab 05 – Corrective and Evidence-Verified RAG
+## 1. Lab Details and Overview
 
+| Detail | Description |
+|---|---|
+| Module | PUSL3205 – Large Language Models and Generative AI |
+| Laboratory | Lab Sheet 05 – Retrieval-Augmented Generation (RAG) |
+| Selected Activity | Group 3 – Corrective and Evidence-Verified RAG |
+| Project | University Knowledge Assistant |
+| Main Technologies | Python, LangChain, Streamlit, Ollama and ChromaDB |
 
-## Selected Lab Activity
+This practical focuses on developing an enhanced Retrieval-Augmented Generation (RAG) system that verifies retrieved evidence before generating answers.
 
-**Group 3 – Corrective and Evidence-Verified RAG**
+The project extends a Basic RAG pipeline by introducing Cross-Encoder reranking, evidence verification, query rewriting, retry retrieval and abstention mechanisms.
 
-This practical activity focuses on developing an enhanced Retrieval-Augmented Generation (RAG) system with evidence verification, query rewriting, retry retrieval, and abstention mechanisms.
+The system was developed as a document-based University Knowledge Assistant that answers questions using uploaded university PDF documents.
 
-The implementation investigates whether corrective retrieval can reduce unsupported answers and improve abstention accuracy in a university knowledge assistant.
+## 2. Objectives
 
+- Understand the architecture and working principles of Retrieval-Augmented Generation.
+- Develop a document ingestion and retrieval pipeline.
+- Generate embeddings and store document chunks in ChromaDB.
+- Implement dense vector retrieval and Cross-Encoder reranking.
+- Develop evidence verification and query rewriting mechanisms.
+- Implement retry retrieval when initial evidence is insufficient.
+- Apply abstention when reliable evidence cannot be obtained.
+- Compare Basic RAG and Corrective RAG using experimental results.
 
-## 1. Laboratory Session
+## 3. Theoretical Background
 
-**Module:** PUSL3205 – Large Language Models and Generative AI  
-**Laboratory:** Lab Sheet 05 – Retrieval-Augmented Generation (RAG)  
-**Group:** Group 3 – Corrective and Evidence-Verified RAG  
-**Project:** University Knowledge Assistant
+### Retrieval-Augmented Generation (RAG)
 
-## 2. Objective
+Retrieval-Augmented Generation combines information retrieval with language generation. Instead of depending only on knowledge stored in a language model, the system retrieves relevant information from an external knowledge base and uses it as context when generating an answer.
 
-The objective of this practical activity is to develop an enhanced Retrieval-Augmented Generation (RAG) system that evaluates the quality and sufficiency of retrieved evidence before generating an answer.
+### Corrective RAG
 
-The system incorporates a retrieval-quality checking mechanism and a query-rewriting retry process. If the retrieved evidence is insufficient, the system attempts another retrieval using a rewritten query. If sufficient evidence cannot be obtained, it abstains from answering.
+Corrective RAG extends the basic retrieval process by checking the relevance and sufficiency of retrieved information before generating an answer.
 
-The practical investigates whether these corrective mechanisms can reduce unsupported answers and improve the system's ability to abstain when reliable evidence is unavailable.
+The practical incorporates:
 
+- **Dense Retrieval:** Finds relevant document chunks using vector similarity.
+- **Cross-Encoder Reranking:** Reorders retrieved chunks according to their relevance.
+- **Evidence Verification:** Checks whether retrieved information contains relevant evidence.
+- **Query Rewriting:** Reformulates the original question when evidence is insufficient.
+- **Retry Retrieval:** Performs one additional retrieval attempt using the rewritten query.
+- **Abstention:** Avoids generating an answer when sufficient evidence cannot be obtained.
 
+These mechanisms aim to reduce unsupported answers and improve answer reliability.
 
-## 3. Tasks and Implementation
+## 4. Technologies and Model Configuration
 
-### 3.1 Document Ingestion
+### Technologies Used
 
-The system accepts PDF documents through the Streamlit application. Uploaded documents are validated and processed using PyMuPDF to extract their text.
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Streamlit | Interactive web application |
+| LangChain | RAG pipeline development |
+| Ollama | Local LLM and embedding model execution |
+| Llama 3.2 (3B) | Answer generation and evidence verification |
+| Qwen3 Embedding (0.6B) | Document embedding generation |
+| ChromaDB | Persistent vector database |
+| PyMuPDF | PDF text extraction |
+| Recursive Character Text Splitter | Document chunking |
+| Sentence Transformers | Cross-Encoder reranking |
 
-The extracted text is divided into smaller chunks using a recursive character text splitter with a chunk size of 1,000 characters and an overlap of 150 characters. Embeddings are generated using the `qwen3-embedding:0.6b` model and stored in a persistent ChromaDB vector database.
+### Model and Pipeline Configuration
 
-### 3.2 Basic Retrieval
+| Configuration | Value |
+|---|---|
+| Language model | `llama3.2:3b` |
+| Temperature | 0 |
+| Embedding model | `qwen3-embedding:0.6b` |
+| Chunk size | 1,000 characters |
+| Chunk overlap | 150 characters |
+| Basic RAG retrieval | Top 3 chunks |
+| Corrective RAG retrieval | Top 10 chunks |
+| Reranking model | `cross-encoder/ms-marco-MiniLM-L-6-v2` |
+| Final selected chunks | Top 3 |
+| Maximum retry attempts | 1 |
+| Vector database | ChromaDB |
+| Collection name | `university_knowledge` |
 
-The baseline RAG implementation retrieves the three most similar document chunks using dense vector similarity search. The retrieved content is passed to the language model to generate an answer based on the available document evidence.
+## 5. System Architecture and Implementation
 
-### 3.3 Corrective Retrieval
+The practical was implemented through two main workflows.
 
-The enhanced RAG implementation introduces the following mechanisms:
+### 5.1 Document Ingestion
 
-- **Dense Retrieval:** Retrieves the top 10 candidate document chunks.
-- **Cross-Encoder Reranking:** Uses `cross-encoder/ms-marco-MiniLM-L-6-v2` to rerank retrieved chunks according to their relevance to the question.
-- **Evidence Selection:** Selects the top three reranked chunks.
-- **Evidence Verification:** Uses the language model to classify the retrieved evidence as `SUFFICIENT` or `INSUFFICIENT`.
-- **Query Rewriting:** Rewrites the original question when the initial evidence is insufficient.
-- **Retry Mechanism:** Performs one additional retrieval and reranking attempt.
-- **Abstention:** Abstains from generating an answer when the evidence remains insufficient.
+Uploaded university PDF documents are processed through the following stages:
 
-### 3.4 Answer Generation
+1. PDF upload and validation.
+2. Duplicate document checking using SHA-256 hashing.
+3. Text extraction using PyMuPDF.
+4. Splitting extracted text into smaller chunks.
+5. Generating embeddings using the Qwen3 embedding model.
+6. Storing document chunks and metadata in ChromaDB.
 
-When sufficient evidence is available, the language model generates an answer using the retrieved document context. The application displays the answer together with its supporting document sources and page references.
+### 5.2 Basic RAG Pipeline
 
-### 3.5 Technologies Used
+The baseline implementation performs dense similarity retrieval and passes the retrieved document chunks to the language model for answer generation.
 
-- Python
-- Streamlit
-- LangChain
-- Ollama
-- Llama 3.2 (3B)
-- Qwen3 Embedding (0.6B)
-- ChromaDB
-- PyMuPDF
-- Recursive Character Text Splitter
-- Sentence Transformers Cross-Encoder
+**Workflow:**
 
+`Student Question → Dense Retrieval (Top 3) → Context Preparation → LLM Answer Generation`
 
+### 5.3 Corrective RAG Pipeline
 
-### 3.6 System Architecture
+The enhanced implementation introduces additional evidence-verification and retrieval-correction stages.
 
-The system consists of two main workflows:
+**Workflow:**
 
-**Document Ingestion Workflow**
+`Student Question → Dense Retrieval (Top 10) → Cross-Encoder Reranking → Top 3 Evidence Selection → Evidence Verification`
 
-PDF Upload → Validation → Text Extraction → Text Chunking → Embedding Generation → ChromaDB Vector Store
-
-**Corrective RAG Workflow**
-
-Student Question → Dense Retrieval (Top 10) → Cross-Encoder Reranking → Top 3 Evidence Selection → Evidence Verification
-
-- If evidence is sufficient, the system generates a grounded answer with source references.
-- If evidence is insufficient, the system rewrites the query and retries retrieval.
+- If the evidence is sufficient, the system generates an answer using the retrieved documents.
+- If the evidence is insufficient, the system rewrites the question and performs one additional retrieval attempt.
 - If the second evidence check is also insufficient, the system abstains from answering.
 
-The detailed architecture diagram is available in:
+### 5.4 Application Interface
 
-`evaluation/corrective_rag_architecture.md`
+The Streamlit application provides:
 
-## 4. Results and Evidence
+- PDF document upload and processing.
+- Display of uploaded documents.
+- A chat interface for university-related questions.
+- Generated answers with supporting document names and page references.
+- An insufficient-evidence message when the system abstains.
 
-### 4.1 Experimental Setup
+The detailed architecture is available in [`corrective_rag_architecture.md`](corrective_rag_architecture.md).
 
-The Basic RAG and Corrective RAG implementations were evaluated using six test questions based on the available university documents.
+## 6. Results and Experimental Evaluation
 
-The evaluation covered:
-- Questions answerable from the documents.
-- Questions requiring specific assessment information.
-- Questions involving unavailable information.
-- The system's ability to identify insufficient evidence and abstain.
+### 6.1 Experimental Setup
 
-### 4.2 Experimental Results
+Basic RAG and Corrective RAG were evaluated using six university-related test questions (T01–T06).
+
+The evaluation included questions involving available information, specific assessment details and information that was not present in the uploaded documents.
+
+### 6.2 Overall Comparison
 
 | Evaluation Metric | Basic RAG | Corrective RAG |
 |---|---:|---:|
@@ -113,123 +147,226 @@ The evaluation covered:
 | Partially correct answers | 3 | 3 |
 | **Strict accuracy** | **50%** | **33.3%** |
 
-Strict accuracy counts only fully correct answers and correct abstentions as successful outcomes. Mostly correct and partially correct answers are not counted as fully successful.
+Strict accuracy counts fully correct answers and correct abstentions as successful outcomes.
 
-The strict accuracy calculations are:
+### 6.3 Retry Mechanism Evaluation
 
-- **Basic RAG:** (2 + 1) / 6 × 100 = 50%
-- **Corrective RAG:** (1 + 1) / 6 × 100 = 33.3%
+Two out of six test questions triggered the retry mechanism.
 
-### 4.3 Retry Mechanism Results
+| Test Case | Initial Evidence | Retry Evidence | Outcome |
+|---|---|---|---|
+| T02 | Insufficient | Sufficient | Answer generated |
+| T03 | Insufficient | Insufficient | System abstained |
 
-Two out of six test cases triggered the retry mechanism.
+The retry mechanism recovered sufficient evidence in one of the two retry attempts, giving a retry success rate of 50%.
 
-- **T02:** The initial evidence check returned `INSUFFICIENT`. After query rewriting and retrieval, the second check returned `SUFFICIENT`.
-- **T03:** Both evidence checks returned `INSUFFICIENT`, and the system correctly abstained.
+### 6.4 Key Evaluation Findings
 
-The retry mechanism recovered sufficient evidence in one of the two retry attempts (50%).
+- Basic RAG achieved higher strict accuracy than Corrective RAG in this experiment.
+- Corrective RAG successfully recovered sufficient evidence for T02 through query rewriting and retry retrieval.
+- Both systems correctly abstained on T03 when the requested information was unavailable.
+- Corrective RAG improved the T06 result from partially correct to mostly correct.
+- The evidence checker produced a false-positive `SUFFICIENT` decision for T05, allowing unsupported information in the generated response.
 
-### 4.4 Supporting Evidence
+The results show that adding corrective retrieval mechanisms does not automatically guarantee better overall accuracy.
 
-The evaluation files are available in the `evaluation/` directory:
+Detailed experimental findings and limitations are documented in [`experimental_analysis.md`](experimental_analysis.md).
 
-- `evaluation_dataset.csv` – Test questions, reference answers and evaluation records.
-- `comparison_results.csv` – Basic RAG and Corrective RAG comparison.
-- `retry_analysis.csv` – Retry mechanism results.
-- `corrective_rag_architecture.md` – Proposed system architecture.
-- `experimental_analysis.md` – Detailed experimental findings and limitations.
-- `screenshots/` – Application screenshots showing the six Corrective RAG test cases, stored in `evaluation/screenshots/`.
+## 7. Screenshots and Implementation Evidence
 
-## 5. Observations
+The following screenshots provide selected evidence of the practical implementation. All screenshots are retained in the `evaluation/screenshots/` directory.
 
-The experimental results provided several observations about the performance of the two RAG approaches.
+| Screenshot | Evaluation |
+|---|---|
+| [T01 – Corrective RAG](evaluation/screenshots/T01_corrective_rag_ui.webp) | Demonstrates the application's response to the first test question. |
+| [T02 – Corrective RAG](evaluation/screenshots/T02_corrective_rag_ui.webp) | Shows the response after corrective retrieval recovered sufficient evidence. |
+| [T02 – Retry Terminal Output](evaluation/screenshots/T02_retry_terminal(1).png) | Provides terminal evidence of query rewriting and the successful retry. |
+| [T03 – Corrective RAG](evaluation/screenshots/T03_corrective_rag_ui.webp) | Demonstrates abstention when the requested information could not be verified. |
+| [T04 – Corrective RAG](evaluation/screenshots/T04_corrective_rag_ui.webp) | Shows the application's response for test question T04. |
+| [T05 – Corrective RAG](evaluation/screenshots/T05_corrective_rag_ui.webp) | Demonstrates the response associated with the false-positive evidence-verification decision. |
+| [T06 – Corrective RAG](evaluation/screenshots/T06_corrective_rag_ui.webp) | Shows the system's response to the portfolio submission requirements question. |
 
-1. Basic RAG achieved 50% strict accuracy, while Corrective RAG achieved 33.3% strict accuracy on the six-question evaluation dataset.
-2. Corrective RAG successfully used query rewriting and a second retrieval attempt to recover sufficient evidence for T02. However, the generated answer still contained an incorrect assessment weighting.
-3. For T03, the system correctly abstained after both evidence checks identified insufficient evidence.
-4. Corrective RAG improved the response to T06 from `PARTIALLY_CORRECT` to `MOSTLY_CORRECT` by covering more of the important portfolio submission requirements. However, GitHub is not the only permitted platform.
-5. The evidence checker produced a false-positive `SUFFICIENT` decision for T05, allowing unsupported inferences in the generated answer.
+The application and terminal screenshots provide evidence of both the retrieval process and the final user-facing responses.
 
-### Limitations
+## 8. Project Structure and File Descriptions
 
-- The evaluation dataset contained only six questions.
-- The evidence checker relies on an LLM judgement and can incorrectly classify evidence as sufficient.
-- Retrieval precision and recall were not systematically measured.
-- Response latency and computational costs were not systematically evaluated.
-- The results cannot establish a statistically significant performance improvement.
-- The evaluation relied on manual assessment of generated answers.
+```text
+Lab-05-RAG-Pipeline/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
+├── data/
+│
+├── chroma_db/
+│
+├── Scripts/
+│   ├── app.py
+│   ├── baseline_rag_pipeline.py
+│   ├── ingest.py
+│   └── rag_pipeline.py
+│
+├── evaluation/
+│   ├── basic_rag_outputs/
+│   │   ├── T01.txt
+│   │   ├── T02.txt
+│   │   ├── T03.txt
+│   │   ├── T04.txt
+│   │   ├── T05.txt
+│   │   └── T06.txt
+│   │
+│   ├── corrective_rag_outputs/
+│   │   ├── T01.txt
+│   │   ├── T02.txt
+│   │   ├── T03.txt
+│   │   ├── T04.txt
+│   │   ├── T05.txt
+│   │   └── T06.txt
+│   │
+│   ├── legacy_unverified_outputs/
+│   │
+│   ├── screenshots/
+│   │
+│   ├── comparison_results.csv
+│   ├── evaluation_dataset.csv
+│   └── retry_analysis.csv
+│
+├── corrective_rag_architecture.md
+└── experimental_analysis.md
+```
 
-## 6. Learning Outcomes
+### Source Code and Supporting File Descriptions
 
-Through this practical activity, the following learning outcomes were achieved:
+| File / Folder | Description |
+|---|---|
+| `Scripts/app.py` | Implements the Streamlit interface, including PDF uploads, document processing, chat interaction and source display. |
+| `Scripts/ingest.py` | Handles PDF validation, duplicate checking, text extraction, chunking, embedding generation and ChromaDB storage. |
+| `Scripts/baseline_rag_pipeline.py` | Implements the Basic RAG baseline using dense similarity retrieval and LLM answer generation. |
+| `Scripts/rag_pipeline.py` | Implements Corrective RAG, including reranking, evidence checking, query rewriting, retry retrieval and abstention. |
+| `requirements.txt` | Lists the Python dependencies required to run the project. |
+| `corrective_rag_architecture.md` | Contains the detailed architecture diagram and explanation of the document ingestion and Corrective RAG workflows. |
+| `experimental_analysis.md` | Presents the experimental comparison, retry analysis, key findings, limitations and conclusion. |
+| `evaluation_dataset.csv` | Contains the six test questions and their evaluation records. |
+| `comparison_results.csv` | Stores the comparison results for Basic RAG and Corrective RAG. |
+| `retry_analysis.csv` | Records the retry mechanism evaluation. |
+| `basic_rag_outputs/` | Contains individual text outputs generated by the Basic RAG pipeline. |
+| `corrective_rag_outputs/` | Contains individual text outputs generated by the Corrective RAG pipeline. |
+| `legacy_unverified_outputs/` | Retains earlier unverified outputs for reference. These are archived separately and are not treated as final evaluation evidence. |
+| `screenshots/` | Contains application and terminal screenshots documenting the practical implementation. |
+| `data/` | Stores uploaded PDF documents processed by the application. |
+| `chroma_db/` | Stores the persistent ChromaDB vector database. |
 
-- Understanding advanced Retrieval-Augmented Generation architectures.
-- Implementing document ingestion, embedding generation and vector-based retrieval.
-- Applying Cross-Encoder reranking to improve retrieval relevance.
-- Developing evidence verification and query-rewriting mechanisms.
-- Implementing retry and abstention strategies to improve answer reliability.
-- Evaluating and comparing Basic RAG and Corrective RAG approaches.
-- Identifying limitations and trade-offs in retrieval quality, answer reliability and system complexity.
+## 9. How to Run
 
-The experiment demonstrated that corrective retrieval can support evidence recovery and appropriate abstention. However, the evaluation also highlighted limitations in evidence verification, including false-positive decisions. Further improvements and larger-scale evaluation are necessary to improve overall answer reliability.
-
-## 7. Installation and Usage
-
-### 7.1 Prerequisites
-
-Before running the application, ensure the following are installed:
+### Prerequisites
 
 - Python
 - Ollama
 - Git
+- Required Python libraries listed in `requirements.txt`
 
-### 7.2 Clone the Repository
+### Setup
 
-```bash
-git clone https://github.com/Pereraops/LLM-Practical-Portfolio.git
-cd LLM-Practical-Portfolio/Lab-05-RAG-Pipeline
-```
-
-### 7.3 Create and Activate a Virtual Environment
-
-On Windows:
+1. Open the `Lab-05-RAG-Pipeline` folder in Visual Studio Code.
+2. Create and activate a virtual environment:
 
 ```powershell
 python -m venv rag_env
 rag_env\Scripts\activate
 ```
 
-### 7.4 Install Dependencies
+3. Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 7.5 Download the Required Ollama Models
+4. Download the required Ollama models:
 
 ```bash
 ollama pull llama3.2:3b
 ollama pull qwen3-embedding:0.6b
 ```
 
-The Cross-Encoder model is loaded through Sentence Transformers when required.
-
-### 7.6 Run the Application
-
-Start the Streamlit application:
+5. Start the Streamlit application from the Lab 05 project root:
 
 ```bash
-streamlit run app.py
+streamlit run Scripts/app.py
 ```
 
-Open the local URL displayed in the terminal to access the University Knowledge Assistant.
+6. Open the local URL displayed in the terminal.
 
-### 7.7 Using the Application
+### Using the Application
 
 1. Upload the required university PDF documents.
-2. Process the documents to create the vector database.
-3. Enter a question related to the uploaded documents.
-4. Review the generated answer and supporting sources.
-5. If sufficient evidence cannot be retrieved, the system attempts a corrective retrieval or abstains from answering.
+2. Select **Process Documents** to extract, split and index the documents.
+3. Enter a university-related question in the chat interface.
+4. Review the generated answer and its supporting document references.
+5. Observe the corrective retrieval or abstention behaviour when evidence is insufficient.
 
-**Note:** The PDF documents and generated ChromaDB database are excluded from the Git repository. Users must upload their own documents when setting up the application.
+**Note:** The Cross-Encoder model is loaded through Sentence Transformers when required. Uploaded PDF files and the generated ChromaDB database are local project data and may need to be recreated when setting up the application on another machine.
+
+## 10. Observations, Limitations and Future Improvements
+
+### Observations
+
+- Basic RAG provided a straightforward retrieval and answer-generation approach.
+- Cross-Encoder reranking helped select more relevant document chunks.
+- Query rewriting successfully recovered sufficient evidence for one retry case.
+- The abstention mechanism prevented answer generation when evidence remained insufficient.
+- The evidence checker could still produce false-positive decisions.
+
+### Limitations
+
+- The evaluation dataset contained only six questions.
+- LLM-based evidence verification was not always reliable.
+- Some generated answers contained unsupported information.
+- Retrieval precision, recall, response latency and computational cost were not systematically measured.
+- The experiment does not establish a statistically significant performance difference between the two systems.
+
+### Future Improvements
+
+- Expand the evaluation dataset with more diverse university-related questions.
+- Improve evidence verification using more reliable evaluation methods.
+- Investigate retrieval precision and recall.
+- Evaluate response latency and computational cost.
+- Improve query rewriting and reranking strategies.
+- Introduce more systematic answer-quality evaluation.
+
+## 11. Learning Outcomes
+
+Through this practical, I gained experience in:
+
+- Understanding Basic RAG and Corrective RAG architectures.
+- Developing PDF document ingestion pipelines.
+- Generating embeddings and managing vector databases.
+- Implementing dense retrieval and Cross-Encoder reranking.
+- Developing evidence-verification and query-rewriting mechanisms.
+- Implementing retry retrieval and abstention strategies.
+- Building an interactive knowledge assistant using Streamlit.
+- Evaluating and comparing different RAG approaches.
+- Analysing experimental results and identifying system limitations.
+
+## 12. Conclusion and References
+
+### Conclusion
+
+This practical demonstrated the development of a University Knowledge Assistant using Basic RAG and Corrective RAG approaches.
+
+The enhanced pipeline introduced evidence verification, Cross-Encoder reranking, query rewriting and retry retrieval to improve the reliability of retrieved information.
+
+Although Corrective RAG successfully recovered sufficient evidence in one retry case and correctly abstained when information was unavailable, it achieved lower strict accuracy than Basic RAG in the six-question evaluation.
+
+The experiment highlighted that retrieval correction alone does not guarantee accurate answers. Reliable evidence verification, appropriate evaluation datasets and careful answer generation are essential for building dependable RAG applications.
+
+Overall, this practical provided hands-on experience in developing, implementing and critically evaluating an end-to-end RAG system.
+
+### References
+
+- [LangChain Documentation](https://python.langchain.com/docs/introduction/)
+- [Streamlit Documentation](https://docs.streamlit.io/)
+- [Ollama Documentation](https://docs.ollama.com/)
+- [ChromaDB Documentation](https://docs.trychroma.com/)
+- [Sentence Transformers Documentation](https://www.sbert.net/)
+- [PyMuPDF Documentation](https://pymupdf.readthedocs.io/)
