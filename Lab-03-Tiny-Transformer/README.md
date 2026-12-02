@@ -1,50 +1,76 @@
 # Lab 03 – Developing a Tiny Transformer Language Model
 
 **Module:** PUSL3205 – Large Language Models and Generative AI  
+**Laboratory:** Lab 03  
 **Practical Topic:** Developing a Tiny Transformer Language Model  
 **Dataset:** TinyStories – Hugging Face  
 **Framework:** PyTorch  
-**Programming Language:** Python
+**Programming Language:** Python  
 
 ---
 
 ## 1. Introduction
 
-This laboratory practical involved developing a small Transformer-based language model capable of generating story-like text. The implementation used the TinyStories dataset, which contains short stories written in simple English.
+This practical focused on developing a small Transformer-based language model capable of generating story-like text. The TinyStories dataset was used to understand how language models process text, learn relationships between characters, predict the next character and generate text from a given prompt.
 
-The main purpose was to understand how a Transformer language model processes text, learns relationships between tokens, predicts the next token, and generates new text based on a given prompt.
-
-A character-level tokenization approach was used to simplify the vocabulary and demonstrate the fundamental mechanisms of language modelling. The model was implemented using PyTorch, trained on a selected subset of the dataset, evaluated using training loss, validation loss and perplexity, and tested through story generation.
+A character-level tokenisation approach was implemented using PyTorch. The model was trained and evaluated using training loss, validation loss and perplexity. An additional experiment investigated how increasing the training iterations affected model performance.
 
 ## 2. Objectives
 
 The main objectives of this practical were to:
 
 - Explore and understand the TinyStories dataset.
-- Perform text preprocessing and character-level tokenization.
-- Prepare input and target sequences for next-token prediction.
-- Understand and implement the main components of a Transformer architecture.
-- Train a language model using cross-entropy loss and backpropagation.
+- Apply character-level text tokenisation.
+- Prepare input and target sequences for next-character prediction.
+- Understand and implement Transformer architecture components.
+- Train a language model using backpropagation.
 - Monitor training and validation performance.
-- Evaluate the model using validation loss and perplexity.
-- Generate text using a trained Transformer model.
-- Investigate the effect of training settings on model performance.
-- Save and reload the trained model and its configuration.
+- Evaluate the model using loss and perplexity.
+- Generate stories using a trained Transformer model.
+- Investigate the effect of increasing training iterations.
+- Save and reload model checkpoints and configurations.
 
 ## 3. Tools and Technologies
 
 | Tool / Library | Purpose |
 |---|---|
 | Python | Main programming language |
-| PyTorch | Building and training the Transformer |
+| PyTorch | Building and training the Transformer model |
 | Hugging Face Datasets | Loading the TinyStories dataset |
-| Pandas | Exploring dataset information |
+| Pandas | Dataset exploration and analysis |
 | Matplotlib | Visualising training and validation loss |
 | JSON | Storing model configuration |
 
-## 4. Dataset Exploration and Preparation
+## Table of Contents
 
-### 4.1 Loading the Dataset
+- [1. Introduction](#1-introduction)
+- [2. Objectives](#2-objectives)
+- [3. Tools and Technologies](#3-tools-and-technologies)
+- [4. Dataset Exploration and Preparation](#4-dataset-exploration-and-preparation)
+- [5. Character-Level Tokenisation](#5-character-level-tokenisation)
+- [6. Preparing Training Data](#6-preparing-training-data)
+- [7. Transformer Architecture](#7-transformer-architecture)
+- [8. Model Training](#8-model-training)
+- [9. Training Performance Visualisation](#9-training-performance-visualisation)
+- [10. Model Evaluation](#10-model-evaluation)
+- [11. Story Generation](#11-story-generation)
+- [12. Experiment: Increasing Training Iterations](#12-experiment-increasing-training-iterations)
+- [13. Model Saving and Configuration](#13-model-saving-and-configuration)
+- [14. Implementation Pipeline](#14-implementation-pipeline)
+- [15. Results and Analytical Evaluation](#15-results-and-analytical-evaluation)
+- [16. Screenshots and Evidence](#16-screenshots-and-evidence)
+- [17. Project Structure and File Descriptions](#17-project-structure-and-file-descriptions)
+- [18. How to Run the Project](#18-how-to-run-the-project)
+- [19. Observations and Discussion](#19-observations-and-discussion)
+- [20. Challenges, Limitations and Future Improvements](#20-challenges-limitations-and-future-improvements)
+- [21. Contributions](#21-contributions)
+- [22. Learning Outcomes](#22-learning-outcomes)
+- [23. Conclusion](#23-conclusion)
+- [24. References](#24-references)
+
+---
+
+## 4. Dataset Exploration and Preparation
 
 The TinyStories dataset was loaded from Hugging Face using the `roneneldan/TinyStories` dataset repository.
 
@@ -56,27 +82,20 @@ The dataset contains two splits:
 | Validation | 21,990 |
 | **Total** | **2,141,709** |
 
-Several sample stories were displayed to understand their content and structure.
-
-The word counts of the first 1,000 stories were also examined.
+The first 1,000 training stories were examined to understand their length and structure.
 
 | Measurement | Result |
 |---|---:|
-| Average story length | 183.80 words |
+| Stories analysed | 1,000 |
+| Average word count | 183.80 |
 | Shortest story | 61 words |
 | Longest story | 837 words |
 
-**Interpretation:**
+A subset of 10,000 training stories was selected for model development. This reduced the computational requirements while providing sufficient text for the practical experiment.
 
-The exploration showed that the dataset contains stories of different lengths, although the selected samples were generally short. This made TinyStories suitable for experimenting with a small language model and understanding text-generation concepts.
+## 5. Character-Level Tokenisation
 
-### 4.2 Text Preprocessing and Character-Level Tokenization
-
-A subset of 10,000 training stories was selected to reduce the amount of data used during model development.
-
-The selected stories were combined into a single text corpus. A character-level vocabulary was then created by identifying all unique characters in the corpus.
-
-The preprocessing results were:
+The selected stories were combined into a single text corpus. A character-level vocabulary was created by identifying the unique characters in the text.
 
 | Measurement | Result |
 |---|---:|
@@ -87,49 +106,43 @@ The preprocessing results were:
 
 Two dictionaries were created:
 
-- `stoi`: Maps each character to an integer.
-- `itos`: Maps each integer back to its corresponding character.
+- `stoi`: Converts each character into an integer ID.
+- `itos`: Converts integer IDs back into their corresponding characters.
 
-Encoding and decoding were tested using a sample sentence. The successful reconstruction confirmed that the character mappings worked correctly.
+Encoding and decoding were tested using the sample sentence `Hello Lily!`. The original sentence was successfully reconstructed.
 
-**Interpretation:**
+**Evaluation:** Character-level tokenisation created a relatively small vocabulary. However, the model must predict individual characters rather than complete words, requiring more prediction steps to generate meaningful text.
 
-Character-level tokenization produced a relatively small vocabulary of 92 unique characters. This simplified the model's prediction task because it only needed to predict characters rather than complete words. However, character-level models generally require more prediction steps to generate meaningful words and sentences.
+## 6. Preparing Training Data
 
-### 4.3 Preparing Training Data
+The encoded text was divided into training and validation data using a 90:10 ratio.
 
-The encoded text was converted into input and target sequences for next-character prediction.
-
-The following settings were used:
+The input and target sequences were created by shifting the sequence one character forward, allowing the model to learn next-character prediction.
 
 | Parameter | Value |
 |---|---:|
+| Training data | 90% |
+| Validation data | 10% |
 | Block size | 128 |
 | Batch size | 4 |
-| Input sequence shape | (4, 128) |
-| Target sequence shape | (4, 128) |
+| Input shape | (4, 128) |
+| Target shape | (4, 128) |
 
-The target sequence was created by shifting the input sequence one character forward.
+**Evaluation:** The input and target batches were successfully generated with matching dimensions. This prepared the text data for next-character prediction.
 
-For example, the model receives a sequence of characters and learns to predict the character that follows each position.
-
-**Interpretation:**
-
-This process prepared the dataset for supervised next-token prediction. The model learns by comparing its predicted characters with the actual next characters in the target sequence.
-
-## 5. Transformer Model Architecture
+## 7. Transformer Architecture
 
 A small Transformer language model was implemented using PyTorch.
 
 The architecture included:
 
-- **Token embeddings:** Convert character IDs into numerical vector representations.
-- **Positional embeddings:** Provide information about the position of each character in a sequence.
-- **Masked multi-head self-attention:** Allow the model to learn relationships between characters while preventing access to future positions.
-- **Feed-forward neural networks:** Process the representations produced by the attention mechanism.
-- **Residual connections:** Help preserve information and support gradient flow through the network.
-- **Layer normalization:** Help stabilise the training process.
-- **Language model head:** Produces prediction scores for the next character in the vocabulary.
+- **Token Embeddings:** Convert character IDs into numerical representations.
+- **Positional Embeddings:** Provide information about character positions.
+- **Causal Self-Attention:** Allow the model to learn relationships between previous characters without accessing future characters.
+- **Feed-Forward Network:** Processes the attention representations.
+- **Residual Connections:** Support information and gradient flow.
+- **Layer Normalisation:** Helps stabilise training.
+- **Language Model Head:** Produces prediction scores for the next character.
 
 ### Model Configuration
 
@@ -137,204 +150,220 @@ The architecture included:
 |---|---:|
 | Vocabulary size | 92 |
 | Embedding dimension | 128 |
-| Number of attention heads | 4 |
-| Number of Transformer layers | 2 |
+| Attention heads | 4 |
+| Transformer layers | 2 |
 | Block size | 128 |
+| Batch size | 4 |
 | Dropout | 0.1 |
 | Learning rate | 0.001 |
 | Optimizer | AdamW |
 | Loss function | Cross-Entropy Loss |
+| Execution device | CPU |
+| Total model parameters | 436,828 |
 
-The model was tested using a sample batch. Its output logits had the shape `(4, 128, 92)`, representing predictions for 92 possible characters at each of the 128 sequence positions across four samples.
+The model successfully generated output logits with the expected shape of `(4, 128, 92)`.
 
-**Interpretation:**
+**Evaluation:** The output dimensions confirmed that the Transformer could process the input sequences and generate prediction scores for all 92 characters at each sequence position.
 
-The successful output shape confirmed that the model could process the input sequences and produce next-character prediction scores with the expected dimensions.
+## 8. Model Training
 
-## 6. Model Initialization and Training
+The Transformer model was trained using PyTorch with the AdamW optimizer and Cross-Entropy Loss.
 
-The model was initialized using PyTorch. Cross-entropy loss was selected to measure the difference between the predicted character distributions and the actual target characters.
+The training process included:
 
-The AdamW optimizer was used to update model parameters through backpropagation.
+1. Generating input and target batches.
+2. Passing the input sequences through the model.
+3. Predicting the next characters.
+4. Calculating the loss.
+5. Performing backpropagation.
+6. Updating the model parameters.
 
-The initial training experiment used 500 iterations.
-
-During training, the following process was repeated:
-
-1. Obtain a batch of input and target sequences.
-2. Pass the input through the Transformer.
-3. Generate next-character predictions.
-4. Calculate cross-entropy loss.
-5. Perform backpropagation.
-6. Update the model parameters using the optimizer.
-
-Training and validation losses were recorded at regular intervals.
+The initial experiment used 500 training iterations. Training and validation losses were recorded at regular intervals.
 
 ### Training Results
 
 | Iteration | Training Loss | Validation Loss |
 |---:|---:|---:|
-| 0 | 3.8599 | 3.8541 |
-| 100 | 2.4504 | 2.4582 |
-| 200 | 2.3696 | 2.3716 |
-| 300 | 2.3558 | 2.3732 |
-| 400 | 2.2845 | 2.2988 |
+| 0 | 4.1343 | 4.1255 |
+| 100 | 2.4537 | 2.4312 |
+| 200 | 2.3815 | 2.3702 |
+| 300 | 2.3462 | 2.3598 |
+| 400 | 2.2877 | 2.3066 |
 
-**Interpretation:**
+**Evaluation:** Both training and validation losses decreased considerably during training. This indicates that the model gradually learned patterns from the selected text corpus.
 
-Both training and validation losses decreased considerably during the training process.
+## 9. Training Performance Visualisation
 
-The initial loss values were approximately 3.85, while the recorded values at iteration 400 were approximately 2.28 for training and 2.30 for validation.
+Matplotlib was used to plot the training and validation loss curves.
 
-This indicates that the model gradually learned patterns from the training data and improved its next-character prediction ability.
+The graph demonstrates a general downward trend in both curves throughout the training process.
 
-The training and validation losses remained relatively close to each other, suggesting that there was no large observed gap between the two measurements during this experiment.
+**Evaluation:** The relatively close training and validation loss curves indicate similar performance on both sampled datasets during the experiment. However, loss curves alone cannot establish whether the generated stories are grammatically correct or coherent.
 
-## 7. Training Performance Visualisation
+## 10. Model Evaluation
 
-Training and validation losses were plotted using Matplotlib.
-
-The graph demonstrated a general downward trend in both curves.
-
-**Interpretation:**
-
-The decreasing loss curves indicate that the model was learning from the dataset. The relatively small difference between training and validation loss suggests that the model's performance on the validation samples was similar to its performance on the training samples.
-
-However, the graph alone does not establish that the model can generate grammatically correct or meaningful stories. Text generation was therefore examined separately.
-
-## 8. Model Evaluation
-
-The trained model was evaluated using training loss, validation loss and perplexity.
-
-The evaluation results after the initial 500-iteration experiment were:
+The model was evaluated using training loss, validation loss and perplexity after 500 iterations.
 
 | Evaluation Metric | Result |
 |---|---:|
-| Training Loss | 2.2494 |
-| Validation Loss | 2.2511 |
-| Perplexity | 9.4979 |
+| Training Loss | 2.2513 |
+| Validation Loss | 2.2564 |
+| Perplexity | 9.5487 |
 
-Perplexity was calculated using the exponential of validation loss:
+Perplexity was calculated using:
 
 `Perplexity = exp(Validation Loss)`
 
-**Interpretation:**
+**Evaluation:** The close training and validation losses indicate similar prediction performance on the sampled datasets. The perplexity value represents the model's uncertainty when predicting the next character. Lower perplexity generally indicates better prediction performance when models are evaluated under comparable conditions.
 
-The training and validation losses were very close, indicating similar prediction performance on the sampled training and validation batches.
+## 11. Story Generation
 
-The perplexity value of approximately 9.50 represents the model's uncertainty when predicting the next character. A lower perplexity generally indicates better next-token prediction performance when comparing models evaluated under the same conditions.
-
-## 9. Story Generation
-
-A text-generation function was implemented to generate new text from a starting prompt.
+An autoregressive text-generation function was implemented to generate new text using the trained model.
 
 The prompt used for testing was:
 
 `Once upon a time`
 
-The model generated story-like text by repeatedly predicting the next character and sampling from the predicted probability distribution.
+The model repeatedly predicted the next character and sampled from the predicted probability distribution to generate story-like text.
 
-### Generated Output – 500 Iterations
+**Evaluation:** The generated outputs contained recognisable words and basic story structures. However, incomplete words, spelling errors and grammatical inconsistencies were also observed. This indicates that the model had learned some character patterns but had not yet developed strong language-generation capabilities.
 
-The generated output contained some recognisable words and story-like structures. However, it also contained incomplete words, spelling errors and grammatically incorrect sentences.
+## 12. Experiment: Increasing Training Iterations
 
-**Interpretation:**
+An additional experiment was conducted to investigate the effect of increasing the training iterations.
 
-The generated output demonstrated that the model had learned some basic character patterns from the dataset. Nevertheless, the text was not consistently meaningful. This suggests that the initial training was insufficient for learning stronger language patterns and producing coherent stories.
+The original model was saved after 500 iterations. Training was then continued for another 1,000 iterations, resulting in 1,500 total iterations.
 
-## 10. Experiment: Increasing Training Iterations
-
-To investigate the effect of additional training, the original 500-iteration model was saved and training was continued for another 1,000 iterations.
-
-This resulted in a total of 1,500 training iterations.
-
-The Transformer architecture and other model settings were kept unchanged during this experiment.
+The Transformer architecture and other model settings were kept unchanged.
 
 ### Comparison of Evaluation Results
 
 | Metric | 500 Iterations | 1,500 Iterations |
 |---|---:|---:|
-| Training Loss | 2.2494 | 1.7815 |
-| Validation Loss | 2.2511 | 1.7648 |
-| Perplexity | 9.4979 | 5.8404 |
+| Training Loss | 2.2513 | 1.7467 |
+| Validation Loss | 2.2564 | 1.7394 |
+| Perplexity | 9.5487 | 5.6941 |
 
-### Interpretation of Experimental Outcomes
+### Analytical Evaluation
 
-The results show that increasing the training iterations improved the model's prediction performance.
+The results demonstrate improvements after additional training:
 
-- Training loss decreased from 2.2494 to 1.7815.
-- Validation loss decreased from 2.2511 to 1.7648.
-- Perplexity decreased from 9.4979 to 5.8404.
+- Training loss decreased from 2.2513 to 1.7467.
+- Validation loss decreased from 2.2564 to 1.7394.
+- Perplexity decreased from 9.5487 to 5.6941.
 
-The validation loss decreased by approximately 21.6%, while perplexity decreased by approximately 38.5%.
+The validation loss decreased by approximately 22.9%, while perplexity decreased by approximately 40.4%.
 
-These improvements indicate that the model became better at predicting the next character after additional training.
+These results indicate that the model became better at predicting the next character after additional training.
 
-The generated output after 1,500 iterations also contained more recognisable word patterns compared with the initial output. However, the generated stories still contained grammatical errors and incoherent sentences.
+However, improved numerical evaluation does not necessarily guarantee fully coherent story generation. The model's architecture, dataset subset and character-level tokenisation continued to limit its language-generation capabilities.
 
-**Overall finding:** Additional training improved next-character prediction performance, but a lower loss and perplexity did not automatically result in fully meaningful story generation.
+**Experimental limitation:** This experiment investigated the effect of increasing training iterations while keeping the architecture unchanged. It did not compare alternative Transformer configurations such as different numbers of layers or attention heads.
 
-*Experimental limitation: This experiment changed the number of training iterations while keeping the architecture unchanged. A separate comparison changing the number of Transformer layers, attention heads, or training epochs is still required to fully address the model-settings experiment in the laboratory instructions.*
+## 13. Model Saving and Configuration
 
-## 11. Saving and Reloading the Model
-
-The trained model parameters and configuration were saved for future use.
-
-The following files were created:
+The trained model checkpoints and configuration were saved for future use.
 
 | File | Description |
 |---|---|
-| `tiny_transformer_500_iters.pth` | Model checkpoint after 500 iterations |
-| `tiny_transformer_1500_iters.pth` | Model checkpoint after 1,500 iterations |
-| `tiny_transformer_config.json` | Model architecture and training configuration |
+| `tiny_transformer_500_iters.pth` | Stores the model weights after the initial 500-iteration experiment. |
+| `tiny_transformer_1500_iters.pth` | Stores the model weights after 1,500 total iterations. |
+| `tiny_transformer_config.json` | Stores the model architecture and training configuration. |
 
-The saved model was loaded successfully using PyTorch. Text generation was tested again using the loaded model.
+The saved model can be loaded using PyTorch and used for further text-generation experiments without repeating the complete training process.
 
-**Interpretation:**
+## 14. Implementation Pipeline
 
-Successful model loading confirmed that the model parameters had been saved and could be restored for future use without repeating the entire training process.
+The practical followed this workflow:
 
-## 12. Mechanisms Used to Improve Model Performance
+```text
+TinyStories Dataset
+        |
+        v
+Dataset Loading and Exploration
+        |
+        v
+Select 10,000 Training Stories
+        |
+        v
+Text Preprocessing
+        |
+        v
+Character-Level Tokenisation
+        |
+        v
+Encode Text into Numerical IDs
+        |
+        v
+Prepare Training and Validation Data
+        |
+        v
+Generate Input and Target Batches
+        |
+        v
+Build Transformer Architecture
+        |
+        v
+Train for 500 Iterations
+        |
+        v
+Evaluate Loss and Perplexity
+        |
+        v
+Generate Stories
+        |
+        v
+Continue Training to 1,500 Iterations
+        |
+        v
+Compare Model Performance
+        |
+        v
+Save Model Checkpoints and Configuration
+```
 
-Several mechanisms were incorporated into the Transformer architecture and training process.
+## 15. Results and Analytical Evaluation
 
-| Mechanism | Purpose |
+The practical successfully demonstrated the development of a small character-level Transformer language model.
+
+The most important experimental finding was the improvement in prediction performance after increasing the training iterations.
+
+<text> </text>
+
+| Evaluation Area | Main Finding |
 |---|---|
-| Positional Embeddings | Provide sequence-position information. |
-| Masked Self-Attention | Prevent access to future characters during prediction. |
-| Multi-Head Attention | Learn different relationships between characters. |
-| Residual Connections | Support information and gradient flow. |
-| Layer Normalization | Improve training stability. |
-| Dropout | Help reduce overfitting. |
-| AdamW Optimizer | Update model parameters during training. |
-| Validation Monitoring | Observe performance on validation data. |
+| Dataset | A subset of 10,000 TinyStories was used. |
+| Tokenisation | Character-level vocabulary contained 92 unique characters. |
+| Architecture | The model contained 2 Transformer layers and 4 attention heads. |
+| Initial training | Training and validation losses decreased during the 500 iterations. |
+| Model evaluation | Initial perplexity was 9.5487. |
+| Extended training | Perplexity improved to 5.6941 after 1,500 iterations. |
+| Text generation | The model generated story-like text but still produced language errors. |
 
-Increasing the number of training iterations also improved the measured prediction performance in the experiment.
+The experiment demonstrated that additional training improved next-character prediction. Nevertheless, further improvements to the dataset, model architecture and training process would be needed to generate more coherent stories.
 
-## 13. Overall Discussion and Learning Outcomes
+## 16. Screenshots and Evidence
 
-This practical provided hands-on experience in implementing and training a small Transformer language model.
+The `screenshots/` folder contains the complete visual evidence from the practical. The following selected screenshots demonstrate the main implementation stages and outcomes.
 
-The experiment demonstrated how raw text can be converted into numerical sequences, processed using token and positional embeddings, and passed through masked self-attention and feed-forward layers to predict the next character.
+## 16. Results and Evidence
 
-The evaluation results showed that increasing training iterations improved both validation loss and perplexity. However, the generated stories demonstrated an important limitation: good numerical evaluation results do not necessarily guarantee fluent and coherent text generation.
+This section presents the key implementation stages and outputs of the Tiny Transformer practical. The screenshots provide visual evidence of dataset exploration, tokenisation, model architecture, training, loss monitoring and story generation.
 
-The use of a small dataset subset, character-level tokenization and a relatively small Transformer architecture also limited the model's ability to learn complex language patterns.
+## 16. Results and Evidence
 
-Through this practical, the following skills and concepts were developed:
+| Section | Screenshot | Evaluation |
+|---|---|---|
+| **16.1 Dataset Exploration** | [View Screenshot](screenshots/01-dataset-exploration.png) | Explored the TinyStories dataset, including sample stories and text lengths. |
+| **16.2 Character-Level Tokenisation** | [View Screenshot](screenshots/02-tokenization.png) | Created a 92-character vocabulary and verified successful encoding and decoding. |
+| **16.3 Transformer Architecture** | [View Screenshot](screenshots/04-transformer-architecture.png) | Implemented the Transformer components using PyTorch with the selected model configuration. |
+| **16.4 Training Results** | [View Screenshot](screenshots/05-training-results.png) | Both training and validation losses decreased during the initial 500 iterations. |
+| **16.5 Training and Validation Loss Curve** | [View Screenshot](screenshots/06-loss-curve.png) | The loss curves show a downward trend, indicating that the model learned from the training data. |
+| **16.6 Story Generation** | [View Screenshot](screenshots/07-story-generation.png) | The model generated stories from prompts, although spelling, grammar and coherence remained limited. |
 
-- Dataset loading and exploration using Hugging Face.
-- Character-level text preprocessing and tokenization.
-- Preparing input and target sequences for language modelling.
-- Implementing Transformer architecture components using PyTorch.
-- Understanding masked self-attention and positional embeddings.
-- Training a language model using backpropagation.
-- Monitoring and interpreting training and validation loss.
-- Evaluating language models using perplexity.
-- Generating text from a trained model.
-- Saving and restoring model checkpoints.
+*The remaining screenshots are available in the `screenshots/` folder for reference.*
 
-## 14. Project Structure
+## 17. Project Structure and File Descriptions
 
 ```text
 Lab-03-Tiny-Transformer/
@@ -344,24 +373,135 @@ Lab-03-Tiny-Transformer/
 ├── notebooks/
 │   └── tiny_transformer.ipynb
 │
-└── results/
-    ├── tiny_transformer_500_iters.pth
-    ├── tiny_transformer_1500_iters.pth
-    ├── tiny_transformer_config.json
-    │
-    └── screenshots/
-        ├── 01-dataset-exploration.png
-        ├── 02-tokenization.png
-        ├── 03-training-data.png
-        ├── 04-transformer-architecture.png
-        ├── 05-training-results.png
-        ├── 06-loss-curve.png
-        └── 07-story-generation.png
+├── results/
+│   ├── tiny_transformer_500_iters.pth
+│   ├── tiny_transformer_1500_iters.pth
+│   └── tiny_transformer_config.json
+│
+└── screenshots/
+    ├── 01-dataset-exploration.png
+    ├── 02-tokenization.png
+    ├── 03-trainning-data.png
+    ├── 04-transformer-architecture.png
+    ├── 05-training-results.png
+    ├── 06-loss-curve.png
+    └── 07-story-generation.png
 ```
 
-## 15. References
+### File Descriptions
 
-1. Hugging Face (n.d.) *TinyStories Dataset*. Available at: https://huggingface.co/datasets/roneneldan/TinyStories
-2. PyTorch (n.d.) *PyTorch Documentation*. Available at: https://pytorch.org/docs/stable/index.html
+| File / Folder | Description |
+|---|---|
+| `notebooks/tiny_transformer.ipynb` | Main Jupyter Notebook containing dataset exploration, character-level tokenisation, data preparation, Transformer implementation, model training, evaluation and story generation. |
+| `results/tiny_transformer_500_iters.pth` | Contains the model checkpoint from the initial 500-iteration training experiment. |
+| `results/tiny_transformer_1500_iters.pth` | Contains the model checkpoint after continuing training to 1,500 total iterations. |
+| `results/tiny_transformer_config.json` | Stores the vocabulary size, embedding dimension, attention heads, Transformer layers, dropout, block size, batch size and training settings. |
+| `screenshots/` | Contains screenshots documenting dataset exploration, tokenisation, model architecture, training, evaluation and generated stories. |
+| `README.md` | Documents the practical objectives, implementation, experimental results, evidence, execution instructions and learning outcomes. |
 
+## 18. How to Run the Project
 
+### Prerequisites
+
+- Python 3.x
+- Jupyter Notebook or Visual Studio Code
+- Internet connection for downloading the TinyStories dataset.
+
+### Install Dependencies
+
+Open a terminal and run:
+
+```bash
+pip install torch datasets transformers pandas matplotlib
+```
+
+## 17. How to Run the Notebook
+
+1. Open the `Lab-03-Tiny-Transformer` folder in Visual Studio Code.
+2. Open `notebooks/tiny_transformer.ipynb`.
+3. Select a Python environment with the required libraries installed.
+4. Run the notebook cells sequentially from beginning to end.
+
+**Note:** The notebook downloads the TinyStories dataset from Hugging Face. An internet connection is required for the initial download.
+
+### Load a Saved Model
+
+The saved model checkpoints can be loaded using PyTorch. The model architecture must first be defined using the same configuration.
+
+```python
+import torch
+
+checkpoint = torch.load(
+    "results/tiny_transformer_1500_iters.pth",
+    map_location="cpu"
+)
+
+model.load_state_dict(checkpoint)
+model.eval()
+```
+
+## 19. Observations and Discussion
+
+- The TinyStories dataset provided short stories suitable for experimenting with language modelling.
+- Character-level tokenisation reduced the vocabulary to 92 unique characters.
+- Input and target sequences were successfully prepared for next-character prediction.
+- The Transformer model generated prediction scores with the expected dimensions.
+- Training and validation losses decreased during the initial training experiment.
+- Increasing training iterations improved validation loss and perplexity.
+- The model generated story-like text but still produced grammatical and spelling errors.
+- Saving model checkpoints made it possible to continue experiments without rebuilding the model from the beginning.
+
+## 20. Challenges, Limitations and Future Improvements
+
+| Challenge / Limitation | Possible Improvement |
+|---|---|
+| Character-level tokenisation requires many prediction steps. | Experiment with subword tokenisation. |
+| Training used only 10,000 stories. | Explore training with a larger dataset subset. |
+| The model was trained using CPU execution. | Use GPU acceleration where available. |
+| Generated stories contained grammatical errors and incomplete sentences. | Experiment with larger architectures and longer training. |
+| Only training iterations were changed in the comparison experiment. | Compare different numbers of Transformer layers, attention heads and embedding dimensions. |
+| The model was evaluated using loss and perplexity. | Add further qualitative and quantitative text-generation evaluation. |
+
+## 21. Contributions
+
+The practical work included:
+
+- Loading and exploring the TinyStories dataset.
+- Implementing character-level tokenisation and data preparation.
+- Developing the Transformer architecture using PyTorch.
+- Training and evaluating the language model.
+- Conducting the 500-versus-1,500-iteration experiment.
+- Generating stories and analysing the model output.
+- Saving model checkpoints and preparing project documentation.
+
+## 22. Learning Outcomes
+
+Through this laboratory practical, I gained experience in:
+
+- Understanding the fundamentals of Transformer language models.
+- Loading and exploring datasets using Hugging Face.
+- Applying character-level tokenisation.
+- Preparing sequences for next-character prediction.
+- Implementing Transformer components using PyTorch.
+- Understanding masked self-attention and positional embeddings.
+- Training neural language models using backpropagation.
+- Monitoring training and validation loss.
+- Evaluating language models using perplexity.
+- Generating text using a trained model.
+- Saving and reloading model checkpoints.
+- Analysing the effect of additional training iterations.
+
+## 23. Conclusion
+
+This practical successfully demonstrated the development of a small Transformer-based language model using PyTorch and the TinyStories dataset.
+
+The model was trained using character-level tokenisation and evaluated through training loss, validation loss and perplexity. The additional experiment showed that increasing training iterations from 500 to 1,500 improved validation loss from 2.2564 to 1.7394 and reduced perplexity from 9.5487 to 5.6941.
+
+Although the model demonstrated improved next-character prediction, the generated stories still contained language errors and inconsistencies. Overall, this practical provided valuable experience in Transformer architecture, language model training, evaluation and text generation.
+
+## 24. References
+
+1. Hugging Face. [TinyStories Dataset](https://huggingface.co/datasets/roneneldan/TinyStories).
+2. PyTorch. [PyTorch Documentation](https://pytorch.org/docs/stable/index.html).
+3. PyTorch. [Neural Network Documentation](https://pytorch.org/docs/stable/nn.html).
+4. Vaswani, A. et al. (2017). [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
