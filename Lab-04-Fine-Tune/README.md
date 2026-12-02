@@ -1,33 +1,200 @@
-# Lab 04 – Fine-Tuning an LLM using LoRA / QLoRA
+# PUSL3205 – Lab 04: Fine-Tuning an LLM Using QLoRA
 
-**Module:** PUSL3205 – Large Language Models and Generative AI  
-**Student:** Parami  
-**Domain:** Customer-support assistant for a fictional computer shop – ByteHub Computers  
-**Base model:** `Qwen/Qwen2.5-0.5B-Instruct`  
-**Fine-tuning method:** QLoRA (4-bit NF4 quantisation with LoRA adapters)  
-**Frameworks:** Hugging Face Transformers, PEFT and TRL  
-**Programming language:** Python
+## 1. Lab Overview and Objectives
 
----
+This practical explores parameter-efficient fine-tuning of a pre-trained Large Language Model (LLM) using **Quantized Low-Rank Adaptation (QLoRA)**.
 
-## 1. Repository Structure
+The `Qwen/Qwen2.5-0.5B-Instruct` model was adapted to a fictional computer shop, **ByteHub Computers**, using a custom customer-support question-and-answer dataset.
+
+### Objectives
+
+- Understand LLM fine-tuning and parameter-efficient adaptation.
+- Apply 4-bit quantisation to reduce memory requirements.
+- Prepare a domain-specific conversational dataset.
+- Configure and train LoRA adapters.
+- Evaluate and compare base and fine-tuned model responses.
+- Analyse training performance and model limitations.
+
+## 2. Table of Contents
+
+- [3. Technologies and Implementation](#3-technologies-and-implementation)
+- [4. Dataset and Model Configuration](#4-dataset-and-model-configuration)
+- [5. Training and Workflow](#5-training-and-workflow)
+- [6. Results and Evaluation](#6-results-and-evaluation)
+- [7. Screenshots and Evidence](#7-screenshots-and-evidence)
+- [8. Project Structure and File Descriptions](#8-project-structure-and-file-descriptions)
+- [9. How to Run](#9-how-to-run)
+- [10. Observations, Limitations and Future Improvements](#10-observations-limitations-and-future-improvements)
+- [11. Learning Outcomes](#11-learning-outcomes)
+- [12. Conclusion and References](#12-conclusion-and-references)
+
+## 3. Technologies and Implementation
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| PyTorch | Deep learning framework |
+| Hugging Face Transformers | Loading the pre-trained model |
+| Hugging Face Datasets | Dataset preparation |
+| PEFT | LoRA configuration |
+| TRL | Supervised fine-tuning |
+| bitsandbytes | 4-bit quantisation |
+| pandas and NumPy | Data processing |
+| Matplotlib | Training visualisation |
+
+The practical was implemented using Python scripts in Visual Studio Code.
+
+## 4. Dataset and Model Configuration
+
+### Dataset Preparation
+
+A custom dataset containing **51 question-and-answer pairs** was developed for ByteHub Computers.
+
+The dataset covers:
+
+- Computer and laptop products
+- Product specifications
+- Warranty and return policies
+- Repair services
+- Payment methods
+- Hardware upgrades
+- Customer recommendations
+
+| Dataset Split | Records |
+|---|---:|
+| Training | 45 |
+| Validation | 6 |
+| Total | 51 |
+
+The dataset was divided using a 90/10 split with random seed 42.
+
+### Base Model
+
+`Qwen/Qwen2.5-0.5B-Instruct`
+
+### QLoRA Configuration
+
+| Parameter | Value |
+|---|---|
+| Quantisation | 4-bit NF4 |
+| Double quantisation | Enabled |
+| Compute type | BF16, where supported; otherwise FP16 |
+| LoRA rank | 16 |
+| LoRA alpha | 32 |
+| LoRA dropout | 0.05 |
+| Bias | None |
+| Task type | Causal Language Modelling |
+| Target modules | q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj |
+
+## 5. Training and Workflow
+
+The practical followed these stages:
+
+```text
+Environment Verification
+          |
+          v
+    Load Base Model
+          |
+          v
+    4-bit Quantisation
+          |
+          v
+    Dataset Preparation
+          |
+          v
+    Configure LoRA
+          |
+          v
+    Supervised Fine-Tuning
+          |
+          v
+    Save LoRA Adapter
+          |
+          v
+    Evaluate Fine-Tuned Model
+          |
+          v
+    Compare Model Responses
+```
+
+### Training Configuration
+
+| Parameter | Value |
+|---|---|
+| Epochs | 6 |
+| Training batch size | 2 |
+| Evaluation batch size | 2 |
+| Gradient accumulation | 2 |
+| Effective batch size | 4 |
+| Learning rate | 0.0002 |
+| Scheduler | Cosine |
+| Warm-up steps | 1 |
+| Weight decay | 0.01 |
+| Random seed | 42 |
+
+The model was fine-tuned using Hugging Face TRL's `SFTTrainer`. The trained LoRA adapter and tokenizer were saved in the `bytehub-lora-adapter/` directory.
+
+## 6. Results and Evaluation
+
+### Training Results
+
+The evaluation loss recorded across six epochs was:
+
+| Epoch | Evaluation Loss |
+|---:|---:|
+| 1 | 0.8982 |
+| 2 | 0.7751 |
+| 3 | 0.7932 |
+| 4 | 0.9579 |
+| 5 | 1.1250 |
+| 6 | 1.1130 |
+
+<badge color="success">Best evaluation loss: 0.7751</badge>
+
+The lowest evaluation loss occurred at Epoch 2. The subsequent increase suggests possible overfitting during later training epochs.
+
+### Base Model vs Fine-Tuned Model
+
+Both models were evaluated using the same five customer-support questions.
+
+| Evaluation Area | Base Model | Fine-Tuned Model |
+|---|---|---|
+| Response style | General explanations | More concise responses |
+| Domain knowledge | Limited business-specific context | More ByteHub-focused |
+| Customer support | General-purpose answers | More business-oriented answers |
+| Policy consistency | Generic information | Some inconsistent details remained |
+
+The fine-tuned model produced more domain-specific responses. However, some answers contained unsupported or inconsistent policy details. For example, the models generated different return periods.
+
+This comparison was qualitative and based on five questions; it does not establish a statistically reliable accuracy score.
+
+## 7. Screenshots and Evidence
+
+The following screenshots provide selected evidence of the practical. All screenshots are retained in the `screenshots/` directory.
+
+| Screenshot | Evaluation |
+|---|---|
+| [01 – Environment Setup](screenshots/01_environment_setup.png) | Demonstrates GPU and CUDA environment verification. |
+| [02 – Dataset Preparation](screenshots/02_dataset_preparation.png) | Shows the custom ByteHub dataset preparation. |
+| [03 – Baseline Evaluation](screenshots/03_baseline_evaluation.png) | Shows the original model's responses before fine-tuning. |
+| [04 – LoRA Configuration](screenshots/04_lora_configuration.png) | Demonstrates the LoRA parameter configuration. |
+| [05 – Training Results](screenshots/05_training_results.png) | Provides evidence of the fine-tuning process. |
+| [06 – Evaluation Loss Graph](screenshots/06_evaluation_loss_graph.png) | Shows evaluation loss across the training epochs. |
+| [07 – Saved LoRA Adapter](screenshots/07_saved_lora_adapter.png) | Confirms the saved adapter files. |
+| [08 – Fine-Tuned Evaluation](screenshots/08_fine_tuned_evaluation.png) | Shows responses generated by the fine-tuned model. |
+| [09 – Model Comparison](screenshots/09_model_comparison.png) | Compares the base and fine-tuned model responses. |
+
+Additional updated evaluation screenshots are available in the same folder.
+
+## 8. Project Structure and File Descriptions
 
 ```text
 Lab-04-Fine-Tune/
 │
 ├── README.md
 ├── computer_shop_dataset.json
-├── baseline_results.csv
-├── fine_tuned_results.csv
-├── model_comparison_results.csv
-├── evaluation_loss.png
-│
-├── bytehub-lora-adapter/
-│   ├── adapter_config.json
-│   ├── adapter_model.safetensors
-│   ├── tokenizer.json
-│   ├── tokenizer_config.json
-│   └── chat_template.jinja
+├── requirements-lab04.txt
 │
 ├── notebooks/
 │   ├── environment_check.py
@@ -39,338 +206,104 @@ Lab-04-Fine-Tune/
 │   ├── model_comparison.py
 │   └── training_visualization.py
 │
+├── results/
+│   ├── baseline_results.csv
+│   ├── fine_tuned_results.csv
+│   ├── model_comparison_results.csv
+│   ├── evaluation_loss.png
+│   └── training_loss.png
+│
+├── bytehub-lora-adapter/
+│   ├── adapter_config.json
+│   ├── adapter_model.safetensors
+│   ├── tokenizer.json
+│   ├── tokenizer_config.json
+│   └── chat_template.jinja
+│
 └── screenshots/
-    └── Practical implementation evidence
+    └── Practical implementation screenshots
 ```
 
-The project is organised into Python implementation scripts, dataset and evaluation outputs, the saved LoRA adapter, visualisation results and screenshots documenting the practical activities.
+### Important Files
 
-## 2. How to Run
-
-### Requirements
-
-- Windows 10/11
-- Python 3.12
-- NVIDIA GPU with CUDA support
-- Visual Studio Code
-- An active Python virtual environment
-
-### Environment Setup
-
-The practical was implemented locally using an NVIDIA GeForce RTX 4060 Laptop GPU with 8 GB VRAM.
-
-The Python environment was configured with the required libraries:
-
-- PyTorch
-- Transformers
-- Datasets
-- PEFT
-- TRL
-- Accelerate
-- BitsAndBytes
-- Pandas
-- Matplotlib
-
-### Running the Implementation
-
-Activate the virtual environment and navigate to the `Lab-04-Fine-Tune` directory.
-
-Run the scripts in the following order:
-
-1. `environment_check.py` – verify the Python environment and GPU.
-2. `model_loading_test.py` – load and test the original Qwen model.
-3. `prepare_dataset.py` – prepare the ByteHub customer-support dataset.
-4. `baseline_evaluation.py` – evaluate the original model.
-5. `lora_finetuning.py` – fine-tune the model using QLoRA.
-6. `fine_tuned_evaluation.py` – evaluate the fine-tuned model.
-7. `model_comparison.py` – compare both models.
-8. `training_visualization.py` – generate the evaluation-loss graph.
-
-Example command:
-
-```powershell
-python .\notebooks\environment_check.py
-```
-
-The remaining scripts can be executed using the same command format, replacing the filename.
-
-**Note:** The fine-tuned evaluation requires the saved adapter in `bytehub-lora-adapter/`. The comparison script requires both evaluation CSV files.
-
-## 3. Step 1 – Libraries and Environment
-
-The practical was implemented using Python 3.12.10 in a local virtual environment on Windows.
-
-The following libraries were used:
-
-| Library | Installed version | Purpose |
-|---|---:|---|
-| PyTorch | 2.6.0+cu124 | Deep learning and GPU computation |
-| Transformers | 5.24.0 | Loading the pretrained Qwen model |
-| Datasets | 5.2.0 | Loading and preparing the dataset |
-| PEFT | 0.22.0 | Parameter-Efficient Fine-Tuning using LoRA |
-| TRL | 1.19.0 | Supervised fine-tuning using SFTTrainer |
-| Accelerate | 1.16.0 | Model and device management |
-| BitsAndBytes | 0.50.2 | 4-bit model quantisation |
-| Pandas | 3.1.1 | Evaluation results and CSV files |
-| Matplotlib | 3.11.2 | Evaluation-loss visualisation |
-| NumPy | 2.5.5 | Numerical operations |
-
-PyTorch was installed with CUDA 12.4 support (`cu124`), enabling GPU acceleration.
-
-The required libraries were installed and verified inside the project's virtual environment before running the practical implementation.
-
-## 4. Step 2 – GPU Configuration
-
-The practical was executed locally using an NVIDIA GeForce RTX 4060 Laptop GPU.
-
-| Item | Verified value |
+| File / Folder | Description |
 |---|---|
-| GPU | NVIDIA GeForce RTX 4060 Laptop GPU |
-| GPU memory | 8.0 GB |
-| CUDA available | True |
-| PyTorch version | 2.6.0+cu124 |
-| CUDA version | 12.4 |
-| BF16 support | True |
-| Mixed precision | BF16 |
-
-**Why is a GPU useful for LLM fine-tuning?**
-
-Fine-tuning involves computationally intensive matrix operations during the forward and backward passes of a neural network. GPUs perform these operations in parallel, making model training faster than CPU-based processing.
-
-The RTX 4060 supports CUDA acceleration and BF16 mixed precision. These capabilities, together with 4-bit quantisation, helped make QLoRA fine-tuning possible within the laptop's 8 GB GPU memory.
-
-![GPU environment verification](screenshots/01_environment_setup.png)
-
-## 5. Step 3 – Dataset Preparation
-
-A small, domain-specific customer-support dataset was created for ByteHub Computers, a fictional computer shop. It contains 51 question-and-answer pairs covering topics such as:
-
-- Product information
-- Laptop warranties
-- Returns and refunds
-- Payment methods
-- Repairs and technical support
-- Product upgrades
-
-The dataset was stored in JSON format in `computer_shop_dataset.json`.
-
-**Dataset split**
-
-| Dataset | Number of records |
-|---|---:|
-| Total records | 51 |
-| Training set | 45 |
-| Validation set | 6 |
-
-A random seed of 42 was used to make the dataset split reproducible.
-
-The training data was used to fine-tune the model, while the validation data was used to evaluate its performance during training.
-
-**Implementation:** `notebooks/prepare_dataset.py`
-
-**Evidence:** `screenshots/02_dataset_preparation.png`
-
-## 6. Step 4 – Baseline Model Evaluation
-
-Before fine-tuning, the pre-trained Qwen2.5-0.5B-Instruct model was evaluated to understand its initial customer-support response quality.
-
-Five questions related to ByteHub Computers were used for the baseline evaluation:
-
-1. How long is the warranty on laptops?
-2. What is the return policy at ByteHub Computers?
-3. Does ByteHub Computers offer laptop repairs?
-4. What payment methods are accepted?
-5. Can I upgrade the RAM in my laptop?
-
-The model generated responses without any task-specific fine-tuning. These responses were recorded in `baseline_results.csv` for later comparison.
-
-This evaluation provided a baseline for identifying how well the original model handled the computer-shop customer-support questions.
-
-**Implementation:** `notebooks/baseline_evaluation.py`
-
-**Results:** `baseline_results.csv`
-
-**Evidence:** `screenshots/03_baseline_evaluation.png` and `screenshots/10_baseline_evaluation_updated.png`
-
-## 7. Step 5 – LoRA/QLoRA Configuration
-
-The Qwen2.5-0.5B-Instruct model was fine-tuned using **QLoRA (Quantised Low-Rank Adaptation)** with the PEFT library.
-
-QLoRA combines 4-bit model quantisation with LoRA adapters. This reduces GPU memory requirements while allowing selected model parameters to be adapted for the customer-support task.
-
-### 7.1 Quantisation Configuration
-
-| Parameter | Value |
-|---|---|
-| Quantisation | 4-bit |
-| Quantisation type | NF4 |
-| Double quantisation | Enabled |
-| Compute data type | BF16 |
-
-### 7.2 LoRA Configuration
-
-| Parameter | Value |
-|---|---|
-| LoRA rank (r) | 16 |
-| LoRA alpha | 32 |
-| LoRA dropout | 0.05 |
-| Bias | None |
-| Task type | Causal Language Modelling |
-
-The LoRA adapters were applied to the attention and feed-forward projection modules:
-
-`q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, and `down_proj`.
-
-### 7.3 Training Configuration
-
-| Parameter | Value |
-|---|---|
-| Number of epochs | 6 |
-| Training batch size | 2 |
-| Evaluation batch size | 2 |
-| Gradient accumulation steps | 2 |
-| Effective batch size | 4 |
-| Learning rate | 0.0002 |
-| Scheduler | Cosine |
-| Warm-up steps | 1 |
-| Weight decay | 0.01 |
-| Evaluation strategy | Every epoch |
-| Mixed precision | BF16 |
-
-The batch size was set to 2 to accommodate the laptop's 8 GB GPU memory. Gradient accumulation was used to achieve an effective batch size of 4.
-
-**Implementation:** `notebooks/lora_finetuning.py`
-
-**Evidence:** `screenshots/04_lora_configuration.png`
-
-## 8. Step 6 – Fine-Tuning and Training Results
-
-The model was fine-tuned using the prepared ByteHub Computers dataset and the QLoRA configuration described in Section 7.
-
-Training was completed successfully over 6 epochs, with evaluation performed at the end of each epoch.
-
-### 8.1 Evaluation Loss
-
-The validation loss recorded during training was:
-
-| Epoch | Evaluation Loss |
-|---:|---:|
-| 1 | 0.8982 |
-| 2 | 0.7751 |
-| 3 | 0.7932 |
-| 4 | 0.9579 |
-| 5 | 1.1250 |
-| 6 | 1.1130 |
-
-The lowest evaluation loss was **0.7751 at Epoch 2**. The loss increased during the later epochs, which may indicate overfitting.
-
-### 8.2 Training Loss Visualisation
-
-The evaluation-loss graph was generated using Matplotlib to visualise the model's validation performance across the six epochs.
-
-![Evaluation Loss](evaluation_loss.png)
-
-### 8.3 Saved LoRA Adapter
-
-After fine-tuning, the LoRA adapter was saved in the `bytehub-lora-adapter/` directory. This allows the trained adapter to be loaded alongside the original base model.
-
-**Implementation:** `notebooks/lora_finetuning.py` and `notebooks/training_visualization.py`
-
-**Output:** `bytehub-lora-adapter/`
-
-**Evidence:** `screenshots/05_training_results.png`, `screenshots/06_evaluation_loss_graph.png` and `screenshots/07_saved_lora_adapter.png`
-
-## 9. Step 7 – Fine-Tuned Model Evaluation
-
-After fine-tuning, the saved LoRA adapter was loaded together with the original Qwen2.5-0.5B-Instruct model.
-
-The fine-tuned model was evaluated using the same five customer-support questions from the baseline evaluation. Using identical questions makes it easier to compare the responses before and after fine-tuning.
-
-The generated responses were recorded in `fine_tuned_results.csv`.
-
-This evaluation helped examine whether fine-tuning improved the model's ability to generate responses related to the ByteHub Computers domain.
-
-**Implementation:** `notebooks/fine_tuned_evaluation.py`
-
-**Results:** `fine_tuned_results.csv`
-
-**Evidence:** `screenshots/08_fine_tuned_evaluation.png` and `screenshots/11_fine_tuned_evaluation_updated.png`
-
-## 10. Step 8 – Baseline and Fine-Tuned Model Comparison
-
-The responses from the baseline model and the fine-tuned model were compared to examine the effect of QLoRA fine-tuning.
-
-Both models were evaluated using the same five customer-support questions to maintain consistency.
-
-The comparison was performed by combining the baseline and fine-tuned evaluation results into a single CSV file.
-
-**Comparison output:** `model_comparison_results.csv`
+| `environment_check.py` | Checks PyTorch, CUDA and GPU availability. |
+| `model_loading_test.py` | Tests loading the pre-trained model. |
+| `prepare_dataset.py` | Creates the custom customer-support dataset. |
+| `baseline_evaluation.py` | Evaluates the original model. |
+| `lora_finetuning.py` | Performs QLoRA configuration and fine-tuning. |
+| `fine_tuned_evaluation.py` | Evaluates the fine-tuned model. |
+| `model_comparison.py` | Compares the evaluation outputs. |
+| `training_visualization.py` | Generates the evaluation-loss visualisation. |
+| `results/` | Contains evaluation CSV files and training graphs. |
+| `bytehub-lora-adapter/` | Contains the trained LoRA adapter and tokenizer files. |
+| `screenshots/` | Contains practical implementation evidence. |
+
+## 9. How to Run
+
+1. Open the `Lab-04-Fine-Tune` folder in Visual Studio Code.
+2. Select the Python environment containing the required libraries.
+3. Install the dependencies listed in `requirements-lab04.txt`.
+4. Run the Python scripts from the Lab 04 project directory in the appropriate order.
+5. Review the generated CSV files and visualisations in the `results/` directory.
+
+**Note:** A compatible NVIDIA GPU and CUDA environment are required for the GPU-based QLoRA training workflow. An internet connection may be required to download the base model.
+
+## 10. Observations, Limitations and Future Improvements
 
 ### Observations
 
-- The baseline model generally produced more generic responses.
-- The fine-tuned model generated responses that were more specific to the ByteHub Computers customer-support domain.
-- The fine-tuned model demonstrated knowledge of topics such as warranties, returns, payments, repairs and upgrades.
-- However, some generated answers contained inconsistent or potentially incorrect business-policy details.
+- QLoRA reduced the memory requirements of model fine-tuning.
+- The fine-tuned model generated more business-specific responses.
+- The lowest evaluation loss was achieved at Epoch 2.
+- Evaluation loss increased during later epochs, suggesting possible overfitting.
 
-These observations suggest that fine-tuning helped adapt the model's responses to the target domain, but it did not guarantee factual accuracy.
+### Limitations
 
-**Implementation:** `notebooks/model_comparison.py`
+- The dataset contained only 51 records.
+- The validation set contained only six records.
+- Evaluation used only five questions.
+- Some generated answers contained inconsistent business-policy information.
 
-**Evidence:** `screenshots/09_model_comparison.png` and `screenshots/12_model_comparison_updated.png`
+### Future Improvements
 
-## 11. Observations, Challenges and Learning Outcomes
+- Expand the dataset with more diverse and verified examples.
+- Use a larger validation and test dataset.
+- Experiment with different LoRA configurations and training epochs.
+- Apply early stopping or select the best-performing checkpoint.
+- Explore Retrieval-Augmented Generation (RAG) for access to verified business information.
 
-### 11.1 Observations
-
-During the practical implementation, the following observations were made:
-
-- The baseline model generated relatively generic responses to computer-shop customer-support questions.
-- After QLoRA fine-tuning, the model produced more domain-specific responses.
-- The lowest evaluation loss was achieved at Epoch 2 (0.7751).
-- The increase in evaluation loss during later epochs may indicate overfitting.
-- Although the fine-tuned model generated more relevant responses, some answers still contained inconsistent or potentially incorrect information.
-
-### 11.2 Challenges
-
-Some of the challenges encountered during implementation included:
-
-- Configuring the local Python environment and required libraries.
-- Setting up GPU acceleration and verifying CUDA compatibility.
-- Managing the limited 8 GB GPU memory during model loading and fine-tuning.
-- Adapting the implementation to run locally on Windows instead of relying on a cloud-based environment.
-- Ensuring that both models were evaluated using identical questions.
-
-### 11.3 Learning Outcomes
+## 11. Learning Outcomes
 
 Through this practical, I gained experience in:
 
-- Understanding the concepts of fine-tuning, LoRA and QLoRA.
-- Loading and configuring a pre-trained language model.
-- Preparing a domain-specific dataset for fine-tuning.
-- Applying 4-bit quantisation to reduce GPU memory requirements.
-- Configuring LoRA adapters using the PEFT library.
-- Fine-tuning a language model using Hugging Face tools.
-- Evaluating and comparing baseline and fine-tuned model responses.
-- Analysing evaluation loss and identifying possible overfitting.
-- Saving and reusing trained LoRA adapters.
+- Understanding LLM fine-tuning and QLoRA.
+- Applying 4-bit quantisation.
+- Configuring LoRA adapters using PEFT.
+- Preparing conversational datasets.
+- Fine-tuning models using Hugging Face tools.
+- Monitoring training and evaluation loss.
+- Comparing base and fine-tuned model responses.
+- Identifying limitations in generative AI outputs.
 
-Overall, this practical improved my understanding of parameter-efficient fine-tuning and the practical challenges of adapting large language models to a specific domain.
+## 12. Conclusion and References
 
-## 12. References
+### Conclusion
 
-The following academic papers and technical documentation were used as references for the concepts, frameworks and tools applied in this practical.
+This practical demonstrated how a pre-trained Large Language Model can be adapted to a specific customer-support domain using QLoRA.
 
-1. Hu, E. J., et al. (2021). *LoRA: Low-Rank Adaptation of Large Language Models.* arXiv. https://arxiv.org/abs/2106.09685
+The Qwen2.5-0.5B-Instruct model was fine-tuned using a custom ByteHub Computers dataset. The fine-tuned model produced more domain-specific responses than the original model, demonstrating the potential of parameter-efficient fine-tuning.
 
-2. Dettmers, T., et al. (2023). *QLoRA: Efficient Finetuning of Quantized LLMs.* arXiv. https://arxiv.org/abs/2305.14314
+However, the experiment also highlighted the importance of dataset quality, careful evaluation and factual consistency.
 
-3. Hugging Face. *Transformers Documentation.* https://huggingface.co/docs/transformers
+Overall, this practical provided hands-on experience in model quantisation, LoRA configuration, supervised fine-tuning and LLM evaluation.
 
-4. Hugging Face. *PEFT Documentation.* https://huggingface.co/docs/peft
+### References
 
-5. Hugging Face. *TRL Documentation.* https://huggingface.co/docs/trl
-
-6. Hugging Face. *Bitsandbytes Documentation.* https://huggingface.co/docs/bitsandbytes
-
-7. Qwen. *Qwen2.5-0.5B-Instruct Model Card.* https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers)
+- [Hugging Face Datasets](https://huggingface.co/docs/datasets)
+- [Hugging Face PEFT](https://huggingface.co/docs/peft)
+- [Hugging Face TRL](https://huggingface.co/docs/trl)
+- [bitsandbytes](https://huggingface.co/docs/bitsandbytes)
+- [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)

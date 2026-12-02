@@ -1,8 +1,8 @@
-
+import pandas as pd
 # Import PyTorch and the Hugging Face classes required to load the model and tokenizer
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
-
+from pathlib import Path
 # Model Configuration
 # Define the pre-trained Qwen model used for baseline evaluation
 MODEL_NAME = "Qwen/Qwen2.5-0.5B-Instruct"
@@ -106,16 +106,16 @@ for question in test_questions:
     print("Baseline Answer:", response)
     print("-" * 60)
 
-    import pandas as pd
+  
 
 # Save Baseline Results
-# Convert the collected evaluation results into a Pandas DataFrame
 df = pd.DataFrame(baseline_results)
 
-# Export the baseline evaluation results to a CSV file
-output_file = "baseline_results.csv"
+results_dir = Path(__file__).resolve().parent.parent / "results"
+results_dir.mkdir(parents=True, exist_ok=True)
+
+output_file = results_dir / "baseline_results.csv"
 df.to_csv(output_file, index=False, encoding="utf-8")
 
-# Display the evaluation completion message and saved file location
 print("\nBaseline evaluation completed!")
 print("Results saved to:", output_file)
